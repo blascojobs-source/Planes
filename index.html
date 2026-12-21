@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planes por Alicante</title>
-<meta name="claude:search" content="Generador de planes de pareja al azar por la provincia de Alicante: playas, calas, castillos, pueblos, rutas, gastronomía y planes en casa. Se filtra por tipo, presupuesto y momento del día, se saca un plan con un reto extra y se guarda el historial de planes hechos con fecha y nota. Incluye una sección de planes en casa con recetas paso a paso, noches de peli con listas de películas, una ruleta que elige una película al azar por género y época, y planes caseros. Se abre con un sobre y una dedicatoria, hay cartas que se desbloquean al ir haciendo planes, turnos para organizar, enlaces a mapas y un filtro para días de lluvia. Ilustración nocturna de la bahía con el castillo sobre la montaña y una franja de baldosas onduladas; el plan aparece como un billete.">
+<meta name="claude:search" content="Generador de planes de pareja al azar por la provincia de Alicante: playas, calas, castillos, pueblos, rutas, gastronomía y planes en casa. Se filtra por tipo, presupuesto y momento del día, se saca un plan con un reto extra y se guarda el historial de planes hechos con fecha y nota. Incluye una sección de planes en casa con recetas paso a paso, noches de peli con listas de películas, una ruleta que elige una película al azar por género y época, y planes caseros. Se abre con un sobre y una dedicatoria, hay cartas y frases que se desbloquean al ir haciendo planes, turnos para organizar, enlaces a mapas y un filtro para días de lluvia. Ilustración nocturna de la bahía con el castillo sobre la montaña y una franja de baldosas onduladas; el plan aparece como un billete.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -134,6 +134,15 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 .sobres b{display:block;font:700 18px/1.2 Sora,sans-serif;margin-top:6px}
 .sobres small{font-size:14px}
 .sobres .nueva{position:absolute;top:10px;right:10px;background:var(--sun);color:#2a1a00;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+/* frases */
+.fh{font-size:clamp(24px,3.4vw,30px);margin-top:clamp(28px,4vw,44px)}
+#fnext{margin-top:6px}
+.frases{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.frases button{font:inherit;text-align:left;cursor:pointer;background:#fff8ec;color:var(--pink);border:0;border-radius:14px;padding:18px 20px;position:relative;box-shadow:0 6px 0 #c94a33;min-height:44px}
+.frases q{display:block;font-size:17px;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.frases .nueva{position:absolute;top:-10px;right:12px;background:var(--sun);color:#2a1a00;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.cita{font:500 clamp(20px,3vw,24px)/1.5 Outfit,sans-serif;white-space:pre-line;margin:0 0 8px}
+.cita::before{content:"“"}.cita::after{content:"”"}
 /* ruleta de pelis */
 .pant{background:var(--deep);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px);margin-top:22px;display:grid;gap:4px 32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 14px 30px #0003}
 .pant[hidden]{display:none}
@@ -278,8 +287,11 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 <section id="cartas" class="band">
  <div class="wrap">
   <h2>Cartas guardadas</h2>
-  <p class="lead">Hay cartas escondidas que se abren solas a medida que hacéis planes.</p>
+  <p class="lead">Hay cartas y frases escondidas que se abren solas a medida que hacéis planes.</p>
   <div class="sobres" id="sobres"></div>
+  <h3 class="fh">Frases</h3>
+  <p class="lead" id="fnext"></p>
+  <div class="frases" id="frases"></div>
  </div>
 </section>
 
@@ -529,7 +541,10 @@ function renderProx(){
  if(marcando){
   $('d-ok').onclick=()=>{const fe=$('d-f').value||hoy(),antes=nH();put('hechos',x.id,{fecha:fe,nota:$('d-n').value.trim(),chispa:a.chispa||''});put('estado','actual',null);marcando=false;
    const c=CARTAS.findIndex(([u])=>antes<u&&nH()>=u);
-   if(c>=0){aviso('¡Se ha abierto una carta nueva!');setTimeout(()=>leer(c),900)}else aviso('Guardado en vuestros recuerdos')};
+   const fr=nH()-1;
+   if(c>=0){aviso('¡Se ha abierto una carta nueva!');setTimeout(()=>leer(c),900)}
+   else if(nH()>antes&&fr<FRASES.length){aviso('¡Nueva frase desbloqueada!');setTimeout(()=>leerFrase(fr),900)}
+   else aviso('Guardado en vuestros recuerdos')};
   $('d-no').onclick=()=>{marcando=false;renderProx()};
  }else{
   $('hecho').onclick=()=>{marcando=true;renderProx();$('d-n').focus()};
@@ -655,7 +670,22 @@ function verDetalle(id){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b)verDetalle(b.dataset.ver)});
 
-function render(){renderProx();renderHechos();renderCat();renderCartas();renderCasa();if(sacado&&!byId(sacado.id))sacado=null}
+// frases desbloqueables: se abre una por cada plan hecho, en este orden
+const FRASES=["La pregunta no es si amarás, te dolerá, soñarás y morirás. Es qué amarás, por qué te dolerá, cuándo soñarás y cómo morirás. Esta es tu elección. No puedes elegir el destino, solo el camino.", "El amor no se trataba de estar en lo correcto o en lo incorrecto, sino de levantarse y ayudar cuando la espalda de tu pareja estaba encorvada.", "Yo no dejaré de vibrar.\nEl viento no dejará de soplar.\nTú no dejarás de dibujar.", "Mi aliento al tuyo, mi vida es tuya.", "Amor, a veces eres deliciosamente extraño.", "Mi vida es tuya. Mi fuerza es tuya y nuestros viajes son ahora uno. Mi juramento a ti es amor. Para siempre.", "Mi destino eres tú.", "Mi vida es tuya. Mi fuerza siempre es tuya; cuando seas débil, déjame ser fuerte a mí. Cuando yo sea débil, préstame tu fuerza. Y cuando los dos seamos débiles, no lo seremos solos. Nunca más solos, pues nuestros viajes se juntan convertidos en uno. Mi amor, para siempre.", "Que en mi debilidad tú seas mi fuerza. Que en mi viaje tú seas mi destino. Mi vida a la tuya, mi aliento es tuyo.", "Nunca había confiado tanto en nadie. Ni en Kelsier, ni en Sazed, ni en Reen. Ese conocimiento la hacía temblar por dentro. Si lo perdía se perdería a sí misma.", "Estamos en un viaje. Entre quienes éramos y quienes queremos ser.", "Te quiero tanto que incluso dudaría un momento si tuviera que elegir entre tú y mi comida favorita.", "Cuanto más solo estás, más importante es tener a alguien en quien puedas confiar.", "¿Sabes la de grandes romances que podrían haberse ahorrado la tragedia solo con que el héroe se dijera: «Pues igual antes debería preguntarle si le gusto»?", "Laura, debes encontrar las palabras más importantes que puede pronunciar un hombre.", "Vida antes que muerte, fuerza antes que debilidad, viaje antes que destino.", "Sería el hipócrita más grande del mundo si no pudiera amarte a pesar de tu ocasional idea estúpida.", "Debes amarlo lo suficiente como para confiar en sus deseos, incluso si no estás de acuerdo con ellos. Debes respetarlo, no importa cuán equivocado creas que pueda estar, no importa cuán pobres creas que sean sus decisiones, debes respetar su deseo de tomarlas. Incluso si una de ellas incluye amarte."];
+let leidasF=[];try{leidasF=JSON.parse(localStorage.getItem('planes-frases-leidas')||'[]')}catch(e){}
+function leerFrase(i){
+ if(!leidasF.includes(i)){leidasF.push(i);try{localStorage.setItem('planes-frases-leidas',JSON.stringify(leidasF))}catch(e){}}
+ sob.innerHTML=`<div class="carta pop" tabindex="-1" role="dialog" aria-modal="true" aria-label="Frase desbloqueada"><p class="cita">${esc(FRASES[i])}</p><div class="acts"><button class="btn" id="cerrar">Cerrar</button></div></div>`;
+ sob.hidden=false;sob.firstChild.focus();$('cerrar').onclick=cerrarSob;renderFrases();
+}
+function renderFrases(){
+ const n=Math.min(nH(),FRASES.length);
+ $('fnext').textContent=n>=FRASES.length?'Las habéis desbloqueado todas.':`${n} de ${FRASES.length} desbloqueadas. La siguiente se abre con el plan ${n+1}.`;
+ $('frases').innerHTML=FRASES.slice(0,n).map((t,i)=>`<button data-fr="${i}">${leidasF.includes(i)?'':'<span class="nueva">Nueva</span>'}<q>${esc(t)}</q></button>`).reverse().join('');
+}
+$('frases').onclick=e=>{const b=e.target.closest('[data-fr]');if(b)leerFrase(+b.dataset.fr)};
+
+function render(){renderProx();renderHechos();renderCat();renderCartas();renderCasa();renderFrases();if(sacado&&!byId(sacado.id))sacado=null}
 render();renderRes();
 
 addEventListener('claude:export',e=>e.detail.setRows('#cat',all().map(x=>({Plan:x.t,'Dónde':x.z,Tipo:TIPOS[x.k],Presupuesto:PRE[x.p],Momento:MOM[x.m],Hecho:S.hechos[x.id]?fFecha(S.hechos[x.id].fecha):'',Nota:S.hechos[x.id]?.nota||''}))));
