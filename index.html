@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 </svg>
 <div class="t">
  <h1>Planes por Alicante</h1>
- <p>Para Laura, por cinco años juntos. Se saca un plan, se hace y se guarda aquí.</p>
+ <p>Para Laura, con amor.</p>
 </div>
 </header>
 <svg class="tiles" preserveAspectRatio="none" viewBox="0 0 1200 28" aria-hidden="true"><defs><pattern id="ola" width="40" height="28" patternUnits="userSpaceOnUse"><rect width="40" height="28" fill="#f5ead8"/><path d="M0 9 Q10 0 20 9 T40 9 V17 Q30 8 20 17 T0 17Z" fill="#c8312b"/><path d="M0 22 Q10 13 20 22 T40 22 V28 H0Z" fill="#14253a"/></pattern></defs><rect width="1200" height="28" fill="url(#ola)"/></svg>
@@ -417,7 +417,7 @@ const CHISPAS=['Vestíos como en vuestra primera cita.','Cada uno trae una pregu
 
 // Textos personales: edítalos a tu gusto. Cada párrafo es un elemento de la lista.
 const YO='Álvaro',ELLA='Laura';
-const DEDICATORIA=['Laura:','Cinco años. No quería regalarte una cosa más para una estantería, sino algo que nos obligue a seguir haciendo lo que mejor se nos da: pasarlo bien juntos.','Aquí dentro hay más de cincuenta planes por nuestra tierra. Cada cierto tiempo sacamos uno, lo hacemos y lo guardamos. Y si vamos cumpliendo, de vez en cuando se abrirá una carta que te he dejado escrita.','Feliz Navidad. Te quiero.'];
+const DEDICATORIA=['Laura:','Esto no es un regalo para guardar, es uno para usar. Casi noventa planes para que nunca nos falten excusas para hacer cosas juntos.','Sacamos uno, lo hacemos y lo guardamos aquí. Y de vez en cuando se abrirá una carta que te he dejado escrita.','Feliz Navidad. Te quiero.'];
 const CARTAS=[
  [1,'El primero',['Ya está, el primero.','Lo que más me gusta de esto no es el sitio, es que lo hemos hecho porque nos apetecía y no porque tocara. Que vengan muchos así.']],
  [5,'Cinco planes, cinco años',['Cinco planes, como los años que llevamos.','Me he dado cuenta de que, después de tanto tiempo, todavía me sigues sorprendiendo. Gracias por apuntarte siempre a todo conmigo.']],
@@ -577,7 +577,7 @@ function verCarta(tit,ps,cierre){
  sob.hidden=false;$('cerrar').onclick=cerrarSob;$('cerrar').focus();
 }
 function abrirSobre(){
- sob.innerHTML=`<div><button class="env pop" id="env" aria-label="Abrir el sobre"><span class="b"></span><span class="fl2"></span><span class="seal">5</span><span class="to">Para ${esc(ELLA)}</span></button><p class="hint">Toca el sobre para abrirlo</p></div>`;
+ sob.innerHTML=`<div><button class="env pop" id="env" aria-label="Abrir el sobre"><span class="b"></span><span class="fl2"></span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg></span><span class="to">Para ${esc(ELLA)}</span></button><p class="hint">Toca el sobre para abrirlo</p></div>`;
  sob.hidden=false;$('env').focus();
  $('env').onclick=()=>{try{localStorage.setItem('planes-sobre','1')}catch(e){}verCarta('Para ti',DEDICATORIA,'Empezar')};
 }
