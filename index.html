@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planes por Alicante</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d2b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <meta name="claude:search" content="Generador de planes de pareja al azar por la provincia de Alicante: playas, calas, castillos, pueblos, rutas, gastronomía y planes en casa. Se filtra por tipo, presupuesto y momento del día, se saca un plan con un reto extra y se guarda el historial de planes hechos con fecha y nota. Incluye una sección de planes en casa con recetas paso a paso, noches de peli con listas de películas, una ruleta que elige una película al azar por género y época, y planes caseros. Se abre con un sobre y una dedicatoria, hay cartas y frases que se desbloquean al ir haciendo planes, turnos para organizar, enlaces a mapas y un filtro para días de lluvia. Ilustración nocturna de la bahía con el castillo sobre la montaña y una franja de baldosas onduladas; el plan aparece como un billete.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -81,8 +90,6 @@ textarea{min-height:70px;resize:vertical}
 .kpi span{color:var(--soft);font-size:15px}
 .bar{height:14px;border-radius:999px;background:#183a5c;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:999px}
-.log{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.log li{background:#11304f;border-radius:14px;padding:16px 18px;border-left:6px solid var(--coral)}
 .log .f{font-size:14px;color:var(--sun);font-weight:600}
 .log h4{font:700 18px/1.2 Sora,sans-serif;margin:4px 0 6px}
 .log q{display:block;color:#d6e2ee;font-style:italic}
@@ -178,6 +185,43 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 .carta li{margin-bottom:6px}
 .carta .mini{font-size:15px;color:#5a6a7c}
 .lnk{display:block;background:none;border:0;padding:0;min-height:40px;cursor:pointer;font:600 15px Outfit,sans-serif;color:#b3361f;text-decoration:underline}
+/* recuerdos: linea del tiempo */
+.log{list-style:none;padding:0 0 0 24px;margin:26px 0 0;border-left:2px solid var(--line);display:grid;gap:12px;max-width:760px}
+.log .mes{font:700 15px Sora,sans-serif;color:var(--soft);text-transform:capitalize;margin-top:8px}
+.log .mes:first-child{margin-top:0}
+.log .it{position:relative;background:#11304f;border-radius:14px;padding:16px 18px}
+.log .it::before{content:"";position:absolute;left:-33px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--coral);border:3px solid var(--deep)}
+.log .ch{font-size:14px;color:var(--soft);margin-top:8px}
+.log .la{display:flex;gap:20px;flex-wrap:wrap}
+.log label{color:var(--soft);margin-top:8px}
+.log textarea{border-color:#2c5279;background:#0d2b4a;color:var(--ink)}
+.st{color:var(--sun);letter-spacing:2px;margin-left:10px;font-size:15px}
+.st i{color:#2c5279;font-style:normal}
+.stars{display:flex;gap:2px}
+.stars button{background:none;border:0;font-size:30px;line-height:1;min-width:44px;min-height:44px;cursor:pointer;color:#2c5279;padding:0}
+.stars button[aria-pressed=true]{color:var(--sun)}
+#proximo .stars button{color:#d9a93a}
+#proximo .stars button[aria-pressed=true]{color:#b3361f}
+.done-f .w2{grid-column:1/-1;font-size:14px;font-weight:600}
+/* tiempo */
+.clima{margin-top:18px;background:#11304f;border-radius:14px;padding:12px 16px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.clima[hidden]{display:none}
+.clima b{color:var(--sun)}
+.clima .cs{color:var(--soft)}
+.clima .tip{flex-basis:100%;color:#dbe7f2}
+/* palabra secreta */
+#llave{position:fixed;inset:0;z-index:30;background:var(--deep);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+#llave[hidden]{display:none}
+#llave form{width:min(360px,100%);display:grid;gap:14px;justify-items:center}
+#llave h2{font-size:clamp(26px,6vw,34px)}
+#llave p{color:var(--soft)}
+#llave input{width:100%;text-align:center;font-size:20px}
+#llave .big{margin-top:0}
+#llave .mal{color:var(--coral);min-height:1.5em}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.estr .ticket{margin:18px 0 4px;box-shadow:0 8px 20px #0002}
+.estr .ticket::before,.estr .ticket::after{background:var(--paper)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.96) rotate(-1deg);opacity:.4}to{transform:none;opacity:1}}
@@ -245,6 +289,7 @@ footer{text-align:center;color:var(--soft);font-size:15px}
   <div>
    <h2>Sacar un plan</h2>
    <p class="lead">Elegid qué os apetece, o dejadlo todo abierto, y que decida la suerte. Los planes que ya habéis hecho no vuelven a salir.</p>
+   <div class="clima" id="clima" hidden></div>
    <div class="fl"><b>Tipo</b><div class="chips" id="fk"></div></div>
    <div class="fl"><b>Presupuesto máximo</b><div class="chips" id="fp"></div></div>
    <div class="fl"><b>Momento</b><div class="chips" id="fm"></div></div>
@@ -313,8 +358,9 @@ footer{text-align:center;color:var(--soft);font-size:15px}
 </section>
 </main>
 
-<footer class="band"><p id="modo">Guardado en este dispositivo</p><p style="margin-top:6px">Feliz Navidad, Laura.</p><button class="btn lite" id="releer" style="margin-top:14px">Releer la dedicatoria</button></footer>
+<footer class="band"><p id="modo">Guardado en este dispositivo</p><p style="margin-top:6px">Feliz Navidad, Laura.</p><button class="btn lite" id="releer" style="margin-top:14px">Releer la dedicatoria</button> <button class="btn lite" id="inst" style="margin-top:14px" hidden>Tenerla como app en el móvil</button></footer>
 <div id="sobre" hidden></div>
+<div id="llave"><form id="llf" autocomplete="off"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="#c8312b" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg><h2>Hola, Laura</h2><p>Para entrar, escribe la palabra secreta.</p><input id="llp" aria-label="Palabra secreta" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><p class="mal" id="llm" role="status"></p><button class="big">Entrar</button></form></div>
 <div id="aviso" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -372,7 +418,7 @@ const P=[
 ['amanecer','Ver amanecer juntos','Despertador temprano, café de termo y la primera luz sobre el mar. Desayuno después.','La playa que queráis','mar',0,'man'],
 ['pais','Cena de un país al azar','Girad un globo o un mapa, el dedo elige país y esa noche cocináis su plato típico.','En casa','casa',1,'noc'],
 ['cartas','Cartas en un mirador','Cada uno escribe una carta al otro. Se leen en voz alta en un sitio con vistas.','Donde queráis','casa',0,'tar'],
-['album','Álbum de cinco años','Imprimid fotos de estos años y montad un álbum juntos, con una frase debajo de cada una.','En casa','casa',1,'tar'],
+['album','Álbum de fotos','Imprimid vuestras fotos favoritas y montad un álbum juntos, con una frase debajo de cada una.','En casa','casa',1,'tar'],
 ['primera','Recrear la primera cita','Mismo sitio (o lo más parecido), misma ropa si se puede, y contad qué pensaba cada uno.','Donde fue','casa',2,'noc'],
 ['pelis','Maratón de pelis del otro','Cada uno elige una peli que el otro no haya visto y que diga algo de sí mismo. Mantita incluida.','En casa','casa',0,'noc'],
 ['nomovil','Tarde sin móviles','Móviles en un cajón: juegos de mesa, cocinar algo lento y hablar.','En casa','casa',0,'tar'],
@@ -408,8 +454,8 @@ R('peli-miedo','Noche de miedo','Para pasar miedo abrazados.','peli',0,'noc',{li
 R('peli-saga','Maratón de saga','Una saga entera, repartida en las noches que haga falta.','peli',0,'noc',{lista:['Regreso al futuro (trilogía)','El Señor de los Anillos (versión extendida, para valientes)','Harry Potter (ocho películas)','Indiana Jones','Toy Story'],snack:'Un snack distinto para cada película'}),
 
 R('fuerte','Acampada en el salón','Un fuerte de mantas, linternas y cena en el suelo, como cuando erais pequeños.','cas',0,'noc',{pasos:['Montad el fuerte con sillas, sábanas y todos los cojines de la casa.','Poned luces de guirnalda o linternas dentro.','Cenad picoteo en el suelo, dentro del fuerte.','Apagad todo y contad una historia de miedo o vuestros recuerdos favoritos.']}),
-R('preguntas','Las 36 preguntas','Las preguntas del psicólogo Arthur Aron para conocerse más a fondo. Aunque llevéis cinco años, sorprenden.','cas',0,'noc',{pasos:['Buscad la lista de “las 36 preguntas de Arthur Aron”.','Sentaos frente a frente, sin móviles y con algo de beber.','Por turnos, cada uno lee una pregunta y los dos responden.','Al terminar, el estudio original propone mirarse a los ojos cuatro minutos sin hablar.']}),
-R('capsula','Cápsula del tiempo','Una caja para abrir en vuestro décimo aniversario.','cas',0,'tar',{pasos:['Buscad una caja bonita o una lata.','Cada uno escribe una carta para el otro dentro de cinco años, sin enseñarla.','Añadid fotos, entradas y algún objeto de este año.','Escribid predicciones: dónde viviréis, qué habréis hecho.','Cerradla y apuntad en el calendario la fecha para abrirla.']}),
+R('preguntas','Las 36 preguntas','Las preguntas del psicólogo Arthur Aron para conocerse más a fondo. Aunque creáis que ya os lo sabéis todo, sorprenden.','cas',0,'noc',{pasos:['Buscad la lista de “las 36 preguntas de Arthur Aron”.','Sentaos frente a frente, sin móviles y con algo de beber.','Por turnos, cada uno lee una pregunta y los dos responden.','Al terminar, el estudio original propone mirarse a los ojos cuatro minutos sin hablar.']}),
+R('capsula','Cápsula del tiempo','Una caja para abrir juntos dentro de cinco años.','cas',0,'tar',{pasos:['Buscad una caja bonita o una lata.','Cada uno escribe una carta para el otro dentro de cinco años, sin enseñarla.','Añadid fotos, entradas y algún objeto de este año.','Escribid predicciones: dónde viviréis, qué habréis hecho.','Cerradla y apuntad en el calendario la fecha para abrirla.']}),
 R('cata','Cata a ciegas','Chocolates, quesos o vinos con los ojos vendados.','cas',1,'noc',{pasos:['El que organiza compra 4 o 5 variedades de lo mismo, de precios distintos.','Las sirve sin etiquetas, numeradas.','El otro las prueba con los ojos vendados y las puntúa.','Intentad adivinar cuál es la más cara. Spoiler: casi nunca se acierta.']}),
 R('karaoke','Karaoke en el salón','Cada uno elige tres canciones que el otro tiene que cantar.','cas',0,'noc',{pasos:['Buscad las versiones karaoke en YouTube y conectadlo a la tele.','Cada uno elige tres canciones para el otro, en secreto.','Un cepillo hace de micrófono.','Bonus: un dueto final con vuestra canción.']}),
 R('puzzle','Puzzle y vino','Un puzzle grande, buena música y una copa. No hace falta acabarlo en una noche.','cas',1,'tar',{pasos:['Elegid un puzzle de 500 o 1.000 piezas.','Empezad por los bordes: uno busca y el otro coloca.','Poned una lista de música para toda la tarde.','Si lo acabáis, enmarcadlo.']}),
@@ -432,11 +478,11 @@ const YO='Álvaro',ELLA='Laura';
 const DEDICATORIA=['Laura:','Esto no es un regalo para guardar, es uno para usar. Casi noventa planes para que nunca nos falten excusas para hacer cosas juntos.','Sacamos uno, lo hacemos y lo guardamos aquí. Y de vez en cuando se abrirá una carta que te he dejado escrita.','Feliz Navidad. Te quiero.'];
 const CARTAS=[
  [1,'El primero',['Ya está, el primero.','Lo que más me gusta de esto no es el sitio, es que lo hemos hecho porque nos apetecía y no porque tocara. Que vengan muchos así.']],
- [5,'Cinco planes, cinco años',['Cinco planes, como los años que llevamos.','Me he dado cuenta de que, después de tanto tiempo, todavía me sigues sorprendiendo. Gracias por apuntarte siempre a todo conmigo.']],
+ [5,'Cinco',['Cinco planes ya.','Me he dado cuenta de que todavía me sigues sorprendiendo. Gracias por apuntarte siempre a todo conmigo.']],
  [10,'Diez',['Diez planes. Son diez días que no se van a mezclar con los demás, de esos que dentro de mucho tiempo todavía recordaremos.','Para celebrarlo, el siguiente lo eliges tú a dedo, sin sorteo.']],
  [20,'Veinte',['Veinte. A estas alturas conocemos la provincia mejor que mucha gente que ha nacido aquí.','Y yo te conozco un poco más a ti en cada uno. Esta semana invito yo a cenar, sin plan ni sorteo: solo nosotros.']],
  [35,'Más de la mitad',['Ya hemos hecho más planes de los que quedan.','Quiero que sepas que el mejor de todos no está en esta lista: es cualquier rato contigo, aunque sea un martes en el sofá.']],
- [55,'Todos',['Los hemos hecho todos.','Ahora toca lo más bonito: escribir nuestra propia lista. Lo que venga a partir de aquí lo inventamos juntos.','Gracias por estos años. Por todos los que vienen.']]
+ [55,'Todos',['Los hemos hecho todos.','Ahora toca lo más bonito: escribir nuestra propia lista. Lo que venga a partir de aquí lo inventamos juntos.','Gracias por cada uno de ellos. Y por todos los que vienen.']]
 ];
 // Planes que se pueden hacer bajo techo si llueve
 const LLUVIA=new Set(['marq','maca','mercado','xixona','canelobre','teatro','adda','escape','fondillon','novelda','clase','pais','album','pelis','nomovil','spa','primera','tapas','vila','navidad']);
@@ -456,7 +502,11 @@ let S={hechos:{},actual:null,propios:{},vistas:{}};
 const LK='planes-alicante-v1';
 try{const x=JSON.parse(localStorage.getItem(LK)||'null');if(x)S={hechos:x.hechos||{},actual:x.actual||null,propios:x.propios||{},vistas:x.vistas||{}}}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
-let db=null,f={k:'',p:3,m:'',r:''},sacado=null,marcando=false;
+let db=null,f={k:'',p:3,m:'',r:''},sacado=null,marcando=false,dSt=0,editando=null,eSt=0;
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const est=n=>n?`<span class="st" aria-label="${n} de 5 estrellas">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`:'';
+const starsHTML=(id,n)=>`<div class="stars" id="${id}" role="group" aria-label="Valoración">${[1,2,3,4,5].map(i=>`<button type="button" data-s="${i}" aria-label="${i} de 5" aria-pressed="${i<=n}">★</button>`).join('')}</div>`;
+function starsBind(id,get,set){$(id).onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;set(+b.dataset.s===get()?0:+b.dataset.s);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s<=get()))}}
 
 const all=()=>P.map(([id,t,d,z,k,p,m,s])=>({id,t,d,z,k,p,m,s})).concat(CASA,Object.entries(S.propios).map(([id,x])=>({id,t:x.t,d:x.d||'',z:x.z||'',k:TIPOS[x.k]?x.k:'casa',p:+x.p||0,m:MOM[x.m]?x.m:'tar',own:1})));
 const byId=id=>all().find(x=>x.id===id);
@@ -481,10 +531,11 @@ const chips=(el,opts,key,o=f)=>{
  $(el).innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(o[key])===String(v)}">${l}</button>`).join('');
  $(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;o[key]=key==='p'?+b.dataset.v:b.dataset.v;chips(el,opts,key,o)};
 };
-chips('fk',[['','Todos'],...Object.entries(TIPOS)],'k');
+const FK=[['','Todos'],...Object.entries(TIPOS)],FR=[['','Hace bueno'],['1','Llueve: a cubierto']];
+chips('fk',FK,'k');
 chips('fp',[[3,'Cualquiera'],[0,'Gratis'],[1,'€'],[2,'€€']],'p');
 chips('fm',[['','Cuando sea'],...Object.entries(MOM)],'m');
-chips('fr',[['','Hace bueno'],['1','Llueve: a cubierto']],'r');
+chips('fr',FR,'r');
 $('a-k').innerHTML=Object.entries(TIPOS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 $('a-m').innerHTML=Object.entries(MOM).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
 
@@ -535,17 +586,18 @@ $('go').onclick=sacar;
 function renderProx(){
  const sec=$('proximo'),a=S.actual,x=a&&byId(a.id);
  sec.hidden=!x;if(!x)return;
- const form=marcando?`<div class="done-f"><label>Fecha<input type="date" id="d-f" value="${hoy()}"></label><label>Una nota para el recuerdo<textarea id="d-n" maxlength="400" placeholder="Lo mejor fue…"></textarea></label></div><div class="acts"><button class="btn" id="d-ok">Guardar recuerdo</button><button class="btn alt" id="d-no">Cancelar</button></div>`
+ const form=marcando?`<div class="done-f"><label>Fecha<input type="date" id="d-f" value="${hoy()}"></label><label>Una nota para el recuerdo<textarea id="d-n" maxlength="400" placeholder="Lo mejor fue…"></textarea></label><div class="w2">¿Qué tal estuvo?${starsHTML('d-s',dSt)}</div></div><div class="acts"><button class="btn" id="d-ok">Guardar recuerdo</button><button class="btn alt" id="d-no">Cancelar</button></div>`
   :`<div class="acts"><button class="btn" id="hecho">¡Lo hicimos!</button><button class="btn alt" id="cambiar">Descartar</button></div>`;
  $('prox').innerHTML=ticket(x,a.chispa,numDe(x),`<span class="turno">Organiza: ${esc(toca())}</span><p class="d" style="font-size:14px">Elegido el ${esc(fFecha(a.fecha))}</p>`+form);
  if(marcando){
-  $('d-ok').onclick=()=>{const fe=$('d-f').value||hoy(),antes=nH();put('hechos',x.id,{fecha:fe,nota:$('d-n').value.trim(),chispa:a.chispa||''});put('estado','actual',null);marcando=false;
+  $('d-ok').onclick=()=>{const fe=$('d-f').value||hoy(),antes=nH();const sv={fecha:fe,nota:$('d-n').value.trim(),chispa:a.chispa||''};if(dSt)sv.estrellas=dSt;dSt=0;marcando=false;put('hechos',x.id,sv);put('estado','actual',null);
    const c=CARTAS.findIndex(([u])=>antes<u&&nH()>=u);
    const fr=nH()-1;
    if(c>=0){aviso('¡Se ha abierto una carta nueva!');setTimeout(()=>leer(c),900)}
    else if(nH()>antes&&fr<FRASES.length){aviso('¡Nueva frase desbloqueada!');setTimeout(()=>leerFrase(fr),900)}
    else aviso('Guardado en vuestros recuerdos')};
-  $('d-no').onclick=()=>{marcando=false;renderProx()};
+  $('d-no').onclick=()=>{marcando=false;dSt=0;renderProx()};
+  starsBind('d-s',()=>dSt,v=>dSt=v);
  }else{
   $('hecho').onclick=()=>{marcando=true;renderProx();$('d-n').focus()};
   $('cambiar').onclick=()=>put('estado','actual',null);
@@ -555,13 +607,25 @@ function renderProx(){
 function renderHechos(){
  const tot=all().length,h=Object.entries(S.hechos).filter(([id])=>byId(id)).sort((a,b)=>String(b[1].fecha).localeCompare(String(a[1].fecha)));
  const ult=h[0]&&dias(h[0][1].fecha);
- $('kpis').innerHTML=`<div class="kpi"><strong>${h.length}</strong><span>planes hechos</span></div><div class="kpi"><strong>${tot-h.length}</strong><span>por descubrir</span></div>`+(h.length?`<div class="kpi"><strong>${ult}</strong><span>días desde el último</span></div>`:'');
+ $('kpis').innerHTML=`<div class="kpi"><strong>${h.length}</strong><span>planes hechos</span></div><div class="kpi"><strong>${tot-h.length}</strong><span>por descubrir</span></div>`+(h.length?`<div class="kpi"><strong>${ult}</strong><span>días desde el último</span></div>`:'')+(()=>{const r=h.map(([,v])=>+v.estrellas||0).filter(Boolean);return r.length?`<div class="kpi"><strong>${(r.reduce((a,b)=>a+b,0)/r.length).toFixed(1).replace('.',',')}★</strong><span>nota media</span></div>`:''})();
  $('barra').style.width=(tot?h.length/tot*100:0)+'%';
  $('ritmo').textContent=(!h.length?'Aún no habéis hecho ningún plan: el primero os espera.':ult>30?`Hace ${ult} días del último plan. ¡Ya toca!`:(ult===0?'Último plan: hoy.':ult===1?'Último plan: ayer.':`Último plan hace ${ult} días.`))+` Le toca organizar a ${toca()}.`;
- $('log').innerHTML=h.length?h.map(([id,v])=>{const x=byId(id);return `<li><span class="f">${esc(fFecha(v.fecha))}</span><h4>${esc(x.t)}</h4>${v.nota?`<q>${esc(v.nota)}</q>`:''}<button class="x" data-q="${esc(id)}">Quitar de hechos</button></li>`}).join('')
-  :`<li style="border-left-color:var(--sun)"><h4>Aquí irán vuestros recuerdos</h4><p style="color:var(--soft)">Cada plan que marquéis como hecho aparecerá con su fecha y vuestra nota.</p></li>`;
+ const keep=editando&&$('e-n')?$('e-n').value:null;let mes='';
+ $('log').innerHTML=h.length?h.map(([id,v])=>{const x=byId(id),m=String(v.fecha).slice(0,7),[yy,mm]=m.split('-').map(Number);
+  const cab=m!==mes?(mes=m,`<li class="mes">${yy?MESL[mm-1]+' '+yy:''}</li>`):'';
+  const body=editando===id?`<label>Nota<textarea id="e-n" maxlength="400">${esc(v.nota||'')}</textarea></label>${starsHTML('e-s',eSt)}<div class="acts" style="margin-top:8px"><button class="btn" id="e-ok" style="background:var(--coral)">Guardar</button><button class="btn lite" id="e-no">Cancelar</button></div>`
+   :`${v.nota?`<q>${esc(v.nota)}</q>`:''}${v.chispa?`<p class="ch">Chispa: ${esc(v.chispa)}</p>`:''}<div class="la"><button class="x" data-e="${esc(id)}">Editar recuerdo</button><button class="x" data-q="${esc(id)}">Quitar de hechos</button></div>`;
+  return cab+`<li class="it"><span class="f">${esc(fFecha(v.fecha))}</span>${est(+v.estrellas||0)}<h4>${esc(x.t)}</h4>${body}</li>`}).join('')
+  :`<li class="it"><h4>Aquí irán vuestros recuerdos</h4><p style="color:var(--soft)">Cada plan que marquéis como hecho aparecerá en esta línea del tiempo, con su fecha, vuestra nota y las estrellas que le pongáis.</p></li>`;
+ if(editando&&$('e-ok')){
+  if(keep!==null)$('e-n').value=keep;
+  starsBind('e-s',()=>eSt,v=>eSt=v);
+  $('e-ok').onclick=()=>{const id=editando,v={...S.hechos[id],nota:$('e-n').value.trim()};if(eSt)v.estrellas=eSt;else delete v.estrellas;editando=null;put('hechos',id,v);aviso('Recuerdo guardado')};
+  $('e-no').onclick=()=>{editando=null;renderHechos()};
+ }
 }
-$('log').onclick=e=>{const b=e.target.closest('[data-q]');if(b)put('hechos',b.dataset.q,null)};
+$('log').onclick=e=>{const q=e.target.closest('[data-q]');if(q){if(confirm('¿Quitar este plan de los hechos? Se borrará su nota.'))put('hechos',q.dataset.q,null);return}
+ const b=e.target.closest('[data-e]');if(b){editando=b.dataset.e;eSt=+S.hechos[editando]?.estrellas||0;renderHechos();$('e-n')?.focus()}};
 
 function renderCat(){
  const xs=all();
@@ -587,14 +651,14 @@ const toca=()=>nH()%2?YO:ELLA;
 // sobre y cartas
 const sob=$('sobre');
 const cerrarSob=()=>{sob.hidden=true;sob.innerHTML=''};
-function verCarta(tit,ps,cierre){
- sob.innerHTML=`<div class="carta pop" role="dialog" aria-modal="true" aria-labelledby="ct"><h3 id="ct">${esc(tit)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="firma">${esc(YO)}</p><div class="acts"><button class="btn" id="cerrar">${esc(cierre||'Cerrar')}</button></div></div>`;
- sob.hidden=false;$('cerrar').onclick=cerrarSob;$('cerrar').focus();
+function verCarta(tit,ps,cierre,o={}){
+ sob.innerHTML=`<div class="carta pop${o.cls?' '+o.cls:''}" role="dialog" aria-modal="true" aria-labelledby="ct"><h3 id="ct">${esc(tit)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}${o.html||''}${o.firma===false?'':`<p class="firma">${esc(YO)}</p>`}<div class="acts"><button class="btn" id="cerrar">${esc(cierre||'Cerrar')}</button></div></div>`;
+ sob.hidden=false;$('cerrar').onclick=()=>{cerrarSob();o.luego&&o.luego()};$('cerrar').focus();
 }
 function abrirSobre(){
  sob.innerHTML=`<div><button class="env pop" id="env" aria-label="Abrir el sobre"><span class="b"></span><span class="fl2"></span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.1-2.4 4.3-2.4 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21z"/></svg></span><span class="to">Para ${esc(ELLA)}</span></button><p class="hint">Toca el sobre para abrirlo</p></div>`;
  sob.hidden=false;$('env').focus();
- $('env').onclick=()=>{try{localStorage.setItem('planes-sobre','1')}catch(e){}verCarta('Para ti',DEDICATORIA,'Empezar')};
+ $('env').onclick=()=>{try{localStorage.setItem('planes-sobre','1')}catch(e){}verCarta('Para ti',DEDICATORIA,'Empezar',{luego:estreno})};
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sob.hidden)cerrarSob()});
 sob.onclick=e=>{if(e.target===sob)cerrarSob()};
@@ -609,8 +673,52 @@ function renderCartas(){
 }
 function leer(i){const [u,t,ps]=CARTAS[i];if(!leidas.includes(u)){leidas.push(u);try{localStorage.setItem('planes-leidas',JSON.stringify(leidas))}catch(e){}}verCarta(t,ps);renderCartas()}
 $('sobres').onclick=e=>{const b=e.target.closest('[data-c]');if(b)leer(+b.dataset.c)};
+// plan de estreno: el primero no sale por sorteo
+const ESTRENO={id:'navidad',chispa:'Contad vuestro recuerdo favorito de este año.'};
+const ESTRENO_TXT=['Este no ha salido por sorteo: lo he elegido yo para estrenar la web estas Navidades.','Ya está guardado como vuestro próximo plan. Cuando lo hagamos, lo marcamos y se abrirá la primera carta.'];
+function estreno(){
+ try{if(localStorage.getItem('planes-estreno')==='1')return;localStorage.setItem('planes-estreno','1')}catch(e){}
+ const x=byId(ESTRENO.id);if(!x||S.hechos[x.id])return;
+ if(!S.actual){if(nH())return;put('estado','actual',{id:x.id,chispa:ESTRENO.chispa,fecha:hoy()})}
+ else if(S.actual.id!==x.id)return;
+ verCarta('Vuestro primer plan',ESTRENO_TXT,'¡Me apunto!',{cls:'estr',html:ticket(x,ESTRENO.chispa,numDe(x)),luego:()=>$('proximo').scrollIntoView({behavior:'smooth'})});
+}
 let visto=false;try{visto=localStorage.getItem('planes-sobre')==='1'}catch(e){}
-if(!visto)abrirSobre();
+// palabra secreta (solo frena a curiosos: no es seguridad de verdad)
+const cyrb=(s,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)};
+const LLAVE=3363103210729826,norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+const arrancar=()=>{if(!visto)abrirSobre();else estreno()};
+let dentro=false;try{dentro=localStorage.getItem('planes-llave')===String(LLAVE)}catch(e){}
+if(dentro){$('llave').hidden=true;arrancar()}
+else{
+ setTimeout(()=>$('llp').focus(),50);
+ $('llf').onsubmit=e=>{e.preventDefault();
+  if(cyrb(norm($('llp').value))===LLAVE){try{localStorage.setItem('planes-llave',String(LLAVE))}catch(e){}$('llave').hidden=true;arrancar()}
+  else{const fm=$('llf');$('llm').textContent='Esa no es. Prueba otra vez.';fm.classList.remove('shake');void fm.offsetWidth;fm.classList.add('shake');$('llp').select()}};
+}
+
+// 5. el tiempo en Alicante (Open-Meteo, sin datos personales)
+const WMO=c=>c===0?['☀️','despejado']:c<=2?['🌤️','algo de nubes']:c===3?['☁️','nublado']:c<=48?['🌫️','niebla']:c<=67||(c>=80&&c<=82)?['🌧️','lluvia']:c<=77||c===85||c===86?['🌨️','nieve']:['⛈️','tormenta'];
+(async()=>{try{
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=38.345&longitude=-0.481&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FMadrid&forecast_days=2');
+ if(!r.ok)return;const d=(await r.json()).daily;if(!d||!d.time)return;
+ const dia=i=>{const [ic,tx]=WMO(d.weather_code[i]),pr=d.precipitation_probability_max[i]??0;return {ic,tx,mx:Math.round(d.temperature_2m_max[i]),mn:Math.round(d.temperature_2m_min[i]),pr,lluvia:pr>=50||/lluvia|tormenta/.test(tx)}};
+ const h=dia(0),m=dia(1);
+ let tip='';
+ if(h.lluvia){f.r='1';chips('fr',FR,'r');tip='Hoy pinta lluvia: he marcado «Llueve» en los filtros para que salgan planes a cubierto o en casa.'}
+ else if(h.mx>=24)tip='Hace calor: buen día para un plan de mar.';
+ else if(m.lluvia)tip='Mañana pinta lluvia: si es para mañana, mejor un plan a cubierto o en casa.';
+ else if(!m.lluvia&&m.mx>=17)tip='Mañana también hace bueno: buen momento para un plan al aire libre.';
+ const c=$('clima');c.innerHTML=`<span>Hoy en Alicante: ${h.ic} <b>${h.mx}°</b> <span class="cs">/ ${h.mn}° · ${h.tx}${h.pr?` · ${h.pr} % lluvia`:''}</span></span><span class="cs">Mañana: ${m.ic} ${m.mx}° · ${m.tx}</span>${tip?`<span class="tip">${tip}</span>`:''}`;c.hidden=false;
+}catch(e){}})();
+
+// 3. tenerla como app
+let dp=null;const solo=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+if(window.FB_CONFIG&&!solo)$('inst').hidden=false;
+$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true;return}
+ verCarta('Tenerla como app',['En el iPhone: abre esta página en Safari, toca el botón de compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».','En Android: abre el menú de Chrome (los tres puntos) y elige «Añadir a pantalla de inicio» o «Instalar aplicación».','Aparecerá un icono con un corazón, como una app más.'],'Entendido',{firma:false})};
+if(window.FB_CONFIG&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 // en casa
 const sub=x=>x.sub||({pais:'coc',pelis:'peli'})[x.id]||'cas';
