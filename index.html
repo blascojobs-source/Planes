@@ -424,7 +424,8 @@ const P=[
 ['nomovil','Tarde sin móviles','Móviles en un cajón: juegos de mesa, cocinar algo lento y hablar.','En casa','casa',0,'tar'],
 ['spa','Noche de spa en casa','Velas, mascarillas, música tranquila y masajes por turnos.','En casa','casa',1,'noc'],
 ['clase','Aprender algo nuevo juntos','Una clase de cerámica, baile o cocina. Lo importante es que sea nuevo para los dos.','Alicante','cul',2,'tar'],
-['postiguet','Baño de invierno en el Postiguet','Un baño rápido en el mar en pleno invierno, toalla calentita y chocolate después.','Alicante','mar',0,'man',[12,1,2]]
+['postiguet','Baño de invierno en el Postiguet','Un baño rápido en el mar en pleno invierno, toalla calentita y chocolate después.','Alicante','mar',0,'man',[12,1,2]],
+['shiro','Paseo con Shiro por las pasarelas','Sacar a Shiro a pasear por las pasarelas, sin prisa y cogidos de la mano.','Las pasarelas','nat',0,'tar']
 ];
 
 // Planes en casa: recetas (coc), noches de peli (peli) y planes caseros (cas)
@@ -674,7 +675,7 @@ function renderCartas(){
 function leer(i){const [u,t,ps]=CARTAS[i];if(!leidas.includes(u)){leidas.push(u);try{localStorage.setItem('planes-leidas',JSON.stringify(leidas))}catch(e){}}verCarta(t,ps);renderCartas()}
 $('sobres').onclick=e=>{const b=e.target.closest('[data-c]');if(b)leer(+b.dataset.c)};
 // plan de estreno: el primero no sale por sorteo
-const ESTRENO={id:'navidad',chispa:'Contad vuestro recuerdo favorito de este año.'};
+const ESTRENO={id:'shiro',chispa:'Contad vuestro recuerdo favorito de este año.'};
 const ESTRENO_TXT=['Este no ha salido por sorteo: lo he elegido yo para estrenar la web estas Navidades.','Ya está guardado como vuestro próximo plan. Cuando lo hagamos, lo marcamos y se abrirá la primera carta.'];
 function estreno(){
  try{if(localStorage.getItem('planes-estreno')==='1')return;localStorage.setItem('planes-estreno','1')}catch(e){}
