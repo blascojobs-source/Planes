@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planes por Alicante</title>
+<meta name="claude:search" content="Generador de planes de pareja al azar por la provincia de Alicante: playas, calas, castillos, pueblos, rutas, gastronomía y planes en casa. Se filtra por tipo, presupuesto y momento del día, se saca un plan con un reto extra y se guarda el historial de planes hechos con fecha y nota. Incluye una sección de planes en casa con recetas paso a paso, noches de peli con listas de películas, una ruleta que elige una película al azar por género y época, y planes caseros. Se abre con un sobre y una dedicatoria, hay cartas que se desbloquean al ir haciendo planes, turnos para organizar, enlaces a mapas y un filtro para días de lluvia. Ilustración nocturna de la bahía con el castillo sobre la montaña y una franja de baldosas onduladas; el plan aparece como un billete.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2b4a;--deep:#08203a;--ink:#eef3f8;--soft:#a9bed3;--sun:#ffc94a;--coral:#ff6f52;--paper:#fff8ec;--pink:#14253a;--line:#25496f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch}
+
+/* hero */
+.hero{position:relative;height:clamp(300px,48vh,460px);overflow:hidden;background:#0c2340}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .t{position:relative;padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;max-width:12ch}
+.hero .t p{margin-top:12px;font-size:clamp(16px,2vw,19px);color:#dbe7f2;max-width:34ch}
+.tiles{height:28px;display:block;width:100%}
+
+/* sorteo */
+#sorteo{background:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fl{margin-top:18px}
+.fl b{display:block;font-weight:600;font-size:15px;color:var(--soft);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.big{font:700 19px Sora,sans-serif;min-height:56px;padding:14px 28px;border:0;border-radius:14px;background:var(--sun);color:#2a1a00;cursor:pointer;margin-top:24px;width:100%;box-shadow:0 5px 0 #c98f12}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c98f12}
+.btn{font:600 16px Outfit,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--pink);color:#fff}
+.btn.alt{background:transparent;color:var(--pink);border:1.5px solid #c9b9a0}
+.btn.lite{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.status{margin-top:14px;font-size:14px;color:var(--soft)}
+
+/* billete */
+.ticket{display:grid;grid-template-columns:110px minmax(0,1fr);background:var(--paper);color:var(--pink);border-radius:18px;position:relative;box-shadow:0 18px 40px #0007;min-height:300px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:98px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.ticket::before{top:-12px}.ticket::after{bottom:-12px}
+.stub{background:var(--coral);color:#fff;border-radius:18px 0 0 18px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;border-right:3px dashed var(--paper)}
+.stub .n{font:800 34px Sora,sans-serif}
+.stub small{font-size:13px;font-weight:600;line-height:1.2}
+.tb{padding:22px clamp(16px,3vw,30px)}
+.tb h3{font-size:clamp(24px,3.4vw,32px)}
+.tb .d{margin-top:10px;color:#3a4a5c}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.meta span{font-size:14px;background:#f1e5cf;border-radius:8px;padding:3px 10px}
+.spark{margin-top:16px;padding:12px 14px;background:#ffe9b0;border-radius:12px;font-size:16px}
+.spark b{color:#b3361f}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:10px;color:#3a4a5c}
+.empty svg{width:120px;height:auto}
+.rolling h3{opacity:.55}
+@media(max-width:480px){.ticket{grid-template-columns:76px minmax(0,1fr)}.ticket::before,.ticket::after{left:64px}.stub .n{font-size:26px}}
+
+/* proximo */
+#proximo{background:var(--sun);color:#2a1a00}
+#proximo .lead{color:#5a4210}
+#proximo .ticket::before,#proximo .ticket::after{background:var(--sun)}
+.done-f{display:grid;gap:10px;margin-top:16px;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+@media(max-width:560px){.done-f{grid-template-columns:minmax(0,1fr)}}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid #c9b9a0;background:#fff;color:var(--pink)}
+textarea{min-height:70px;resize:vertical}
+
+/* hechos */
+#hechos{background:var(--deep)}
+.kpis{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,64px);margin:18px 0 10px}
+.kpi strong{display:block;font:800 clamp(40px,6vw,60px)/1 Sora,sans-serif;color:var(--sun)}
+.kpi span{color:var(--soft);font-size:15px}
+.bar{height:14px;border-radius:999px;background:#183a5c;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sun));border-radius:999px}
+.log{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.log li{background:#11304f;border-radius:14px;padding:16px 18px;border-left:6px solid var(--coral)}
+.log .f{font-size:14px;color:var(--sun);font-weight:600}
+.log h4{font:700 18px/1.2 Sora,sans-serif;margin:4px 0 6px}
+.log q{display:block;color:#d6e2ee;font-style:italic}
+.log q::before,.log q::after{content:none}
+.x{margin-top:8px;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;min-height:44px;padding:0}
+
+/* catalogo */
+#todos{background:var(--bg)}
+details{margin-top:14px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font:700 19px Sora,sans-serif;min-height:44px;list-style-position:inside}
+summary small{font:500 15px Outfit,sans-serif;color:var(--soft);margin-left:6px}
+.rows{list-style:none;margin:0 0 12px;padding:0}
+.rows li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1b3d60;flex-wrap:wrap}
+.rows .nm{flex:1 1 260px}
+.rows .nm b{font-weight:600}
+.rows .nm span{display:block;font-size:14px;color:var(--soft)}
+.rows .ok{color:var(--sun);font-weight:600;font-size:15px}
+.add{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:18px;background:#11304f;padding:18px;border-radius:16px}
+.add label{color:var(--soft)}
+.add input,.add select,.add textarea{border-color:#2c5279;background:#0d2b4a;color:var(--ink)}
+.add .w{grid-column:1/-1}
+footer{text-align:center;color:var(--soft);font-size:15px}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pink);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;display:none;max-width:90vw;z-index:9}
+.go{display:inline-block;margin-top:10px;font-size:15px;font-weight:600;color:#b3361f}
+.warn{margin-top:10px;font-size:15px;color:#6b4a12}
+.turno{display:inline-block;margin-top:12px;background:var(--coral);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+
+/* sobre */
+#sobre{position:fixed;inset:0;z-index:20;background:#08203aee;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#sobre[hidden]{display:none}
+#sobre>div:not(.carta){width:min(440px,100%)}
+.env{width:100%;display:block;aspect-ratio:3/2;position:relative;cursor:pointer;border:0;padding:0;background:none}
+.env .b{position:absolute;inset:0;background:#f0dfc2;border-radius:12px;box-shadow:0 24px 50px #0009}
+.env .fl2{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 48%);background:#e5cda6;border-radius:12px}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#c8312b;color:#fff;font:800 22px Sora,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #8f1f1a}
+.env .to{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:700 20px Sora,sans-serif;color:#14253a}
+.hint{color:#dbe7f2;text-align:center;margin-top:16px}
+.carta{background:var(--paper);color:var(--pink);width:min(560px,100%);border-radius:16px;padding:clamp(22px,5vw,40px);box-shadow:0 24px 50px #0009;max-height:calc(100% - 20px);overflow:auto}
+.carta h3{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+.carta p{margin-bottom:12px;font-size:18px;line-height:1.6}
+.carta .firma{font:700 20px Sora,sans-serif;margin-top:6px}
+
+/* cartas */
+#cartas{background:var(--coral);color:#fff}
+#cartas .lead{color:#ffe9e2}
+.sobres{display:grid;gap:14px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.sobres button{font:inherit;color:var(--pink);background:#fff8ec;border:0;border-radius:14px;padding:18px 16px;text-align:left;min-height:120px;cursor:pointer;position:relative;box-shadow:0 6px 0 #c94a33}
+.sobres button:disabled{background:#ffb4a3;color:#7a2a1b;cursor:default;box-shadow:none}
+.sobres b{display:block;font:700 18px/1.2 Sora,sans-serif;margin-top:6px}
+.sobres small{font-size:14px}
+.sobres .nueva{position:absolute;top:10px;right:10px;background:var(--sun);color:#2a1a00;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+/* ruleta de pelis */
+.pant{background:var(--deep);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px);margin-top:22px;display:grid;gap:4px 32px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:0 14px 30px #0003}
+.pant[hidden]{display:none}
+@media(max-width:820px){.pant{grid-template-columns:minmax(0,1fr)}}
+.pant h3{font-size:clamp(24px,3.4vw,30px)}
+.pant .pl{color:var(--soft);margin-top:6px}
+#casa .pant .chips button{color:var(--ink);border-color:var(--line)}
+#casa .pant .chips button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+#casa .pant .btn.lite{color:var(--ink);border-color:var(--line)}
+.screen{background:#11304f;border-radius:16px;padding:22px;min-height:220px;display:flex;flex-direction:column;justify-content:center;border:3px solid #1e4670}
+.screen .py{color:var(--soft);font-size:15px}
+.screen h4{font:800 clamp(24px,3.4vw,34px)/1.1 Sora,sans-serif;color:var(--sun);margin:6px 0}
+.screen .pd{color:#dbe7f2}
+.plinks a{color:var(--sun);font-weight:600;margin-right:20px;display:inline-block;min-height:44px;line-height:44px}
+.pcount{color:var(--soft);font-size:14px;margin-top:12px}
+.pant details{border-top-color:var(--line)}
+.pant summary{font-size:16px}
+/* en casa */
+#casa{background:var(--paper);color:var(--pink)}
+#casa .lead{color:#4a5a6c}
+#casa .chips button{color:var(--pink);border-color:#c9b9a0}
+#casa .chips button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+#casa .big{max-width:360px;margin-top:18px}
+.cgrid{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.cc{background:#fff;border:1.5px solid #eadcc4;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cc h4{font:700 18px/1.2 Sora,sans-serif;margin:0}
+.cc p{color:#4a5a6c;font-size:15px;flex:1}
+.cc .meta{margin-top:0}
+.cc .okc{background:var(--sun);font-weight:600}
+#casa .btn.lite{color:var(--pink);border-color:#c9b9a0;align-self:start}
+.carta h4{font:700 18px Sora,sans-serif;margin:18px 0 8px}
+.carta ul,.carta ol{padding-left:22px;margin:0}
+.carta li{margin-bottom:6px}
+.carta .mini{font-size:15px;color:#5a6a7c}
+.lnk{display:block;background:none;border:0;padding:0;min-height:40px;cursor:pointer;font:600 15px Outfit,sans-serif;color:#b3361f;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.96) rotate(-1deg);opacity:.4}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset=".55" stop-color="#1f4f7c"/><stop offset="1" stop-color="#ff9a62"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5f8a"/><stop offset="1" stop-color="#0d2b4a"/></linearGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3a5c"/><stop offset="1" stop-color="#46577d"/></linearGradient>
+ </defs>
+ <rect width="1200" height="350" fill="url(#sky)"/>
+ <g fill="#fff">
+  <circle cx="80" cy="40" r="1.6"/><circle cx="190" cy="90" r="1.2"/><circle cx="330" cy="30" r="1.8"/><circle cx="460" cy="70" r="1.2"/><circle cx="560" cy="24" r="1.5"/><circle cx="700" cy="60" r="1.3"/><circle cx="790" cy="20" r="1.8"/><circle cx="900" cy="80" r="1.2"/><circle cx="1010" cy="36" r="1.6"/><circle cx="1120" cy="70" r="1.3"/><circle cx="640" cy="110" r="1"/><circle cx="1060" cy="130" r="1"/><circle cx="260" cy="140" r="1"/>
+ </g>
+ <circle cx="850" cy="345" r="78" fill="#ffc94a"/>
+ <circle cx="850" cy="345" r="110" fill="#ffc94a" opacity=".18"/>
+ <path d="M560 350 Q640 300 720 322 Q800 296 900 318 Q1000 290 1080 316 Q1150 300 1200 312 V350 Z" fill="#7d8fb0" opacity=".55"/>
+ <!-- Benacantil -->
+ <path d="M90 350 C130 290 170 250 210 205 C235 175 255 160 285 158 C320 156 345 172 372 200 C410 240 470 290 560 350 Z" fill="url(#rock)"/>
+ <path d="M285 158 C320 156 345 172 372 200 C410 240 470 290 560 350 H470 C430 300 380 240 330 200 Z" fill="#56688f" opacity=".55"/>
+ <!-- castillo -->
+ <g fill="#1a2742">
+  <path d="M232 172 h110 v-20 h-8 v-8 h-8 v8 h-10 v-8 h-8 v8 h-10 v-8 h-8 v8 h-10 v-8 h-8 v8 h-10 v-8 h-8 v8 h-14z"/>
+  <rect x="300" y="118" width="26" height="34"/><path d="M298 118 h30 v-8 h-6 v4 h-6 v-4 h-6 v4 h-6 v-4 h-6z"/>
+  <rect x="246" y="138" width="18" height="16"/>
+ </g>
+ <g fill="#ffcf6a"><rect x="309" y="128" width="4" height="7"/><rect x="270" y="160" width="4" height="5"/><rect x="290" y="160" width="4" height="5"/><rect x="320" y="160" width="4" height="5"/></g>
+ <!-- ciudad -->
+ <g fill="#16223b">
+  <rect x="0" y="296" width="60" height="54"/><rect x="58" y="312" width="44" height="38"/><rect x="420" y="300" width="50" height="50"/><rect x="468" y="286" width="36" height="64"/><rect x="502" y="306" width="60" height="44"/><rect x="560" y="318" width="40" height="32"/><rect x="600" y="300" width="30" height="50"/><rect x="628" y="322" width="54" height="28"/>
+ </g>
+ <g fill="#ffcf6a" opacity=".9"><rect x="12" y="306" width="5" height="6"/><rect x="34" y="320" width="5" height="6"/><rect x="72" y="322" width="5" height="6"/><rect x="432" y="312" width="5" height="6"/><rect x="478" y="296" width="5" height="6"/><rect x="490" y="318" width="5" height="6"/><rect x="520" y="316" width="5" height="6"/><rect x="540" y="330" width="5" height="6"/><rect x="610" y="312" width="5" height="6"/><rect x="646" y="332" width="5" height="6"/></g>
+ <rect y="348" width="1200" height="112" fill="url(#sea)"/>
+ <g fill="#ffc94a"><rect x="790" y="362" width="120" height="4" rx="2" opacity=".8"/><rect x="805" y="378" width="90" height="4" rx="2" opacity=".6"/><rect x="820" y="396" width="60" height="4" rx="2" opacity=".45"/><rect x="832" y="416" width="36" height="4" rx="2" opacity=".3"/></g>
+ <!-- barca -->
+ <path d="M690 384 h56 l-8 10 h-40z" fill="#0a1a2e"/><path d="M716 384 v-34 l22 30z" fill="#f5ead8"/>
+ <!-- palmeras -->
+ <g fill="#071426">
+  <path d="M1086 460 C1090 400 1100 330 1122 262 l8 2 C1112 330 1104 400 1100 460z"/>
+  <path d="M1126 262 C1090 240 1050 250 1022 280 C1060 258 1096 260 1124 270z"/>
+  <path d="M1126 262 C1150 230 1190 228 1220 250 C1188 244 1156 252 1130 270z"/>
+  <path d="M1126 262 C1110 222 1080 206 1046 210 C1080 220 1104 240 1122 268z"/>
+  <path d="M1126 262 C1146 226 1168 204 1196 196 C1170 214 1150 240 1130 268z"/>
+  <path d="M1126 262 C1120 290 1096 320 1070 330 C1094 310 1110 290 1122 264z"/>
+  <path d="M966 460 C968 420 974 380 986 344 l6 2 C982 382 978 420 978 460z"/>
+  <path d="M988 344 C962 328 934 334 914 354 C942 340 966 340 986 350z"/>
+  <path d="M988 344 C1006 322 1036 322 1056 338 C1032 334 1010 338 992 352z"/>
+  <path d="M988 344 C980 316 960 304 934 306 C958 314 976 328 986 350z"/>
+ </g>
+</svg>
+<div class="t">
+ <h1>Planes por Alicante</h1>
+ <p>Para Laura, por cinco años juntos. Se saca un plan, se hace y se guarda aquí.</p>
+</div>
+</header>
+<svg class="tiles" preserveAspectRatio="none" viewBox="0 0 1200 28" aria-hidden="true"><defs><pattern id="ola" width="40" height="28" patternUnits="userSpaceOnUse"><rect width="40" height="28" fill="#f5ead8"/><path d="M0 9 Q10 0 20 9 T40 9 V17 Q30 8 20 17 T0 17Z" fill="#c8312b"/><path d="M0 22 Q10 13 20 22 T40 22 V28 H0Z" fill="#14253a"/></pattern></defs><rect width="1200" height="28" fill="url(#ola)"/></svg>
+
+<main>
+<section id="sorteo" class="band">
+ <div class="wrap grid">
+  <div>
+   <h2>Sacar un plan</h2>
+   <p class="lead">Elegid qué os apetece, o dejadlo todo abierto, y que decida la suerte. Los planes que ya habéis hecho no vuelven a salir.</p>
+   <div class="fl"><b>Tipo</b><div class="chips" id="fk"></div></div>
+   <div class="fl"><b>Presupuesto máximo</b><div class="chips" id="fp"></div></div>
+   <div class="fl"><b>Momento</b><div class="chips" id="fm"></div></div>
+   <div class="fl"><b>Tiempo</b><div class="chips" id="fr"></div></div>
+   <button class="big" id="go">Sacar plan al azar</button>
+   <p class="status" id="ritmo"></p>
+  </div>
+  <div id="res" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="proximo" class="band" hidden>
+ <div class="wrap">
+  <h2>Vuestro próximo plan</h2>
+  <p class="lead">Este es el elegido. Cuando lo hagáis, marcadlo y dejad una nota para el recuerdo.</p>
+  <div id="prox" style="margin-top:20px"></div>
+ </div>
+</section>
+
+<section id="casa" class="band">
+ <div class="wrap">
+  <h2>Planes en casa</h2>
+  <p class="lead">Para los días de sofá, de lluvia o de no apetecer salir: recetas paso a paso para cocinar juntos (todas sin marisco), noches de peli y planes caseros.</p>
+  <div class="chips" id="ctabs" style="margin-top:18px"></div>
+  <div class="pant" id="pel" hidden></div>
+  <button class="big" id="cgo">Sacar receta al azar</button>
+  <div class="cgrid" id="cgrid"></div>
+ </div>
+</section>
+
+<section id="hechos" class="band">
+ <div class="wrap">
+  <h2>Lo que ya hemos hecho</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="bar"><i id="barra" style="width:0"></i></div>
+  <ul class="log" id="log"></ul>
+ </div>
+</section>
+
+<section id="cartas" class="band">
+ <div class="wrap">
+  <h2>Cartas guardadas</h2>
+  <p class="lead">Hay cartas escondidas que se abren solas a medida que hacéis planes.</p>
+  <div class="sobres" id="sobres"></div>
+ </div>
+</section>
+
+<section id="todos" class="band">
+ <div class="wrap">
+  <h2>Todos los planes</h2>
+  <p class="lead">La lista completa, por si preferís elegir a dedo. Podéis añadir vuestras propias ideas abajo.</p>
+  <div id="cat"></div>
+  <form class="add" id="addf">
+   <label class="w">Nuestra idea<input id="a-t" required maxlength="80" placeholder="Cenar en el mirador de…"></label>
+   <label class="w">Detalles<textarea id="a-d" maxlength="300"></textarea></label>
+   <label>Dónde<input id="a-z" maxlength="40"></label>
+   <label>Tipo<select id="a-k"></select></label>
+   <label>Presupuesto<select id="a-p"><option value="0">Gratis</option><option value="1">€</option><option value="2">€€</option><option value="3">€€€</option></select></label>
+   <label>Momento<select id="a-m"></select></label>
+   <div class="w"><button class="btn" style="background:var(--coral)">Añadir a la lista</button></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="band"><p id="modo">Guardado en este dispositivo</p><p style="margin-top:6px">Feliz Navidad, Laura.</p><button class="btn lite" id="releer" style="margin-top:14px">Releer la dedicatoria</button></footer>
+<div id="sobre" hidden></div>
+<div id="aviso" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.FB_CONFIG={"apiKey": "AIzaSyBLw78TYs0WjqMEo3ny7AJ7E1m_YzLmusQ", "authDomain": "planes-alicante-pareja.firebaseapp.com", "projectId": "planes-alicante-pareja", "storageBucket": "planes-alicante-pareja.firebasestorage.app", "messagingSenderId": "143958175477", "appId": "1:143958175477:web:41b36323cbe69aec1ddfbc"};</script>
+<script>
+{
+// [id, título, descripción, zona, tipo, precio 0-3, momento, meses de temporada]
+const P=[
+['castillo','Atardecer en el Castillo de Santa Bárbara','Subid andando por el Barrio de Santa Cruz (o en el ascensor desde el Postiguet) y ved cómo cae el sol sobre la bahía con algo de picar en la mochila.','Alicante','cul',0,'tar'],
+['tabarca','Un día en la Isla de Tabarca','Barco desde el puerto de Alicante o desde Santa Pola, paseo por el pueblo amurallado, snorkel en la reserva marina y comida en el pueblo.','Tabarca','mar',3,'dia'],
+['santacruz','Perderse por el Barrio de Santa Cruz','Calles blancas, macetas y escaleras. Bajad luego al casco antiguo a tomar un vermú.','Alicante','cul',1,'tar'],
+['marq','MARQ y paseo hasta el Postiguet','Una mañana en el Museo Arqueológico y después andar hasta la playa. Cada uno elige la pieza que se llevaría a casa.','Alicante','cul',1,'man'],
+['maca','Arte en el MACA','El Museo de Arte Contemporáneo, junto a la basílica de Santa María. Después, café en la plaza.','Alicante','cul',0,'tar'],
+['mercado','Mercado Central y cocinar juntos','Comprad en el Mercado Central sin receta previa y cocinad en casa lo que salga de la compra.','Alicante','gas',1,'man'],
+['cabo','Amanecer en el Cabo de las Huertas','Café de termo, rocas y calas pequeñas mientras sale el sol. Bañito si el agua deja.','Alicante','mar',0,'man'],
+['albir','Faro de l’Albir por la Serra Gelada','Paseo fácil por un camino asfaltado entre acantilados hasta el faro. Las vistas a Benidorm y Altea valen la pena.','L’Alfàs del Pi','nat',0,'tar'],
+['guadalest','Guadalest y su embalse turquesa','El pueblo colgado de la roca, el castillo y el mirador del embalse. Comida en la sierra.','Guadalest','esc',1,'dia'],
+['algar','Fuentes del Algar','Cascadas y pozas para bañarse en el río. Mejor en primavera o verano y con calzado de agua.','Callosa d’en Sarrià','nat',2,'dia',[5,6,7,8,9]],
+['altea','Altea al atardecer','Casco antiguo, la iglesia de las cúpulas azules, mirador y cena con vistas al mar.','Altea','esc',2,'tar'],
+['vila','Casas de colores y chocolate en La Vila','Paseo por las casas de colores de Villajoyosa y visita al museo del chocolate Valor.','Villajoyosa','esc',1,'dia'],
+['xixona','Museo del Turrón en Xixona','El plan más navideño: cómo se hace el turrón de siempre y, claro, comprar para casa.','Xixona','cul',1,'man',[11,12,1]],
+['palmeral','Palmeral de Elche y Huerto del Cura','Paseo entre palmeras (Patrimonio de la Humanidad) y la palmera imperial del Huerto del Cura.','Elche','cul',1,'dia'],
+['flamencos','Flamencos en las Salinas de Santa Pola','Buscad flamencos en las salinas y terminad en el faro de Santa Pola viendo el atardecer.','Santa Pola','nat',0,'tar'],
+['rosa','La laguna rosa de Torrevieja','Paseo por el parque natural de las lagunas de La Mata y Torrevieja. El rosa se ve mejor con sol.','Torrevieja','nat',0,'tar'],
+['ifach','Subir al Peñón de Ifach','Ruta con túnel incluido y vistas de toda la costa. Mirad antes si hace falta reservar el acceso.','Calp','nat',0,'man'],
+['granadella','Kayak en la Granadella','Una de las calas más bonitas de Xàbia. Alquilad un kayak y buscad cuevas.','Xàbia','mar',2,'dia',[5,6,7,8,9,10]],
+['moraig','Cala del Moraig y Cova dels Arcs','Agua transparente, rocas y una cueva al lado. Gafas de buceo obligatorias.','Benitatxell','mar',0,'dia',[5,6,7,8,9,10]],
+['canelobre','Cuevas del Canelobre','Una catedral bajo tierra a media hora de casa. Llevad una chaqueta.','Busot','nat',1,'man'],
+['fontroja','Bosque de la Font Roja','Sendero por uno de los bosques más bonitos de la provincia y comida de pueblo después.','Alcoi','nat',0,'dia'],
+['alcoi','Alcoi y sus puentes','Paseo por la ciudad de los puentes. En enero, su Cabalgata de Reyes, de las más antiguas de España.','Alcoi','esc',1,'dia'],
+['bocairent','Bocairent y les Covetes dels Moros','Un pueblo medieval en la roca y unas cuevas colgadas del barranco. Escapada perfecta de un día.','Bocairent','esc',1,'dia'],
+['villena','Castillo de la Atalaya en Villena','Castillo impresionante, casco antiguo y museo con el Tesoro de Villena.','Villena','esc',1,'dia'],
+['explanada','Paseo por la Explanada con helado','Las baldosas de olas, el puerto y un helado mirando el mar. Sencillo y bonito.','Alicante','gas',1,'tar'],
+['picnic','Picnic nocturno en la playa','Manta, velas de pilas, algo rico y el ruido del mar en la playa de San Juan.','Playa de San Juan','mar',1,'noc'],
+['bici','En bici hasta El Campello','Alquilad bicis y recorred el paseo de la playa de San Juan hasta El Campello.','San Juan - El Campello','mar',1,'man'],
+['arroz','Arroz frente al mar en El Campello','Un arroz de carne o de verduras en un restaurante con vistas, sin prisa.','El Campello','gas',2,'dia'],
+['tapas','Ruta de tapas a ciegas','Cada uno elige dos bares sin decírselo al otro. Ganará quien encuentre la mejor tapa.','Alicante','gas',2,'noc'],
+['hogueras','Noche de Hogueras','Las Hogueras de San Juan: ver las hogueras, la mascletà y la cremà de la noche del 24 de junio.','Alicante','cul',1,'noc',[6]],
+['moros','Moros y Cristianos de Alcoi','Las fiestas en abril: desfiles, música y ambiente en la calle.','Alcoi','cul',1,'dia',[4]],
+['teatro','Una función en el Teatro Principal','Arreglaos un poco, función y cena después.','Alicante','cul',3,'noc'],
+['adda','Concierto en el ADDA','Mirad la programación del auditorio y elegid algo que ninguno haya visto nunca.','Alicante','cul',2,'noc'],
+['aitana','Comer en la Sierra de Aitana','Subid a la montaña, ruta corta y comida de cuchara en un pueblo de interior.','Sierra de Aitana','nat',2,'dia',[10,11,12,1,2,3]],
+['maigmo','Ruta al Maigmó','Una subida exigente con premio: vistas de media provincia. Bocadillo en la cima.','Maigmó','nat',0,'man'],
+['tram','Costa en TRAM','Coged el TRAM en Alicante y subid por la costa, mirando el mar por la ventana. Bajaos donde os apetezca.','Costa norte','esc',1,'dia'],
+['denia','Dénia: castillo y Baix la Mar','Subid al castillo, perdeos por el barrio marinero y comed en una terraza del puerto.','Dénia','esc',3,'dia'],
+['benidorm','Balcón del Mediterráneo en Benidorm','El mirador del casco antiguo al atardecer. Los rascacielos encendiéndose y el mar.','Benidorm','mar',0,'tar'],
+['paddle','Paddle surf al amanecer','Alquilad tablas temprano, con el mar en calma. Si alguien se cae, cuenta como un punto para el otro.','Playa de San Juan','mar',2,'man',[5,6,7,8,9,10]],
+['escape','Escape room juntos','Una hora encerrados resolviendo pistas. Veremos quién manda bajo presión.','Alicante','cul',2,'tar'],
+['fondillon','Bodega y fondillón','Visita con cata a una bodega de la DOP Alicante y probad el fondillón, el vino de la tierra.','Vinalopó','gas',2,'dia'],
+['orihuela','Orihuela y Miguel Hernández','Casco histórico, la casa museo del poeta y leer un poema suyo en voz alta.','Orihuela','cul',1,'dia'],
+['novelda','Modernismo en Novelda','La Casa Museo Modernista y el santuario de Santa María Magdalena.','Novelda','cul',1,'man'],
+['navidad','Luces y mercadillo de Navidad','Paseo por el centro iluminado, chocolate caliente y un detalle pequeño el uno para el otro.','Alicante','gas',1,'noc',[12,1]],
+['estrellas','Noche de estrellas en el interior','Alejaos de la ciudad hacia la Sierra de Mariola, manta en el coche y una app de constelaciones.','Sierra de Mariola','nat',0,'noc'],
+['amanecer','Ver amanecer juntos','Despertador temprano, café de termo y la primera luz sobre el mar. Desayuno después.','La playa que queráis','mar',0,'man'],
+['pais','Cena de un país al azar','Girad un globo o un mapa, el dedo elige país y esa noche cocináis su plato típico.','En casa','casa',1,'noc'],
+['cartas','Cartas en un mirador','Cada uno escribe una carta al otro. Se leen en voz alta en un sitio con vistas.','Donde queráis','casa',0,'tar'],
+['album','Álbum de cinco años','Imprimid fotos de estos años y montad un álbum juntos, con una frase debajo de cada una.','En casa','casa',1,'tar'],
+['primera','Recrear la primera cita','Mismo sitio (o lo más parecido), misma ropa si se puede, y contad qué pensaba cada uno.','Donde fue','casa',2,'noc'],
+['pelis','Maratón de pelis del otro','Cada uno elige una peli que el otro no haya visto y que diga algo de sí mismo. Mantita incluida.','En casa','casa',0,'noc'],
+['nomovil','Tarde sin móviles','Móviles en un cajón: juegos de mesa, cocinar algo lento y hablar.','En casa','casa',0,'tar'],
+['spa','Noche de spa en casa','Velas, mascarillas, música tranquila y masajes por turnos.','En casa','casa',1,'noc'],
+['clase','Aprender algo nuevo juntos','Una clase de cerámica, baile o cocina. Lo importante es que sea nuevo para los dos.','Alicante','cul',2,'tar'],
+['postiguet','Baño de invierno en el Postiguet','Un baño rápido en el mar en pleno invierno, toalla calentita y chocolate después.','Alicante','mar',0,'man',[12,1,2]]
+];
+
+// Planes en casa: recetas (coc), noches de peli (peli) y planes caseros (cas)
+const R=(id,t,d,sub,p,m,x)=>Object.assign({id,t,d,z:'En casa',k:'casa',sub,p,m},x);
+const CASA=[
+R('arroz-horno','Arroz al horno','Un clásico de la Comunitat Valenciana, sin nada de marisco: costilla, morcilla y garbanzos en cazuela de barro.','coc',1,'tar',{min:'1 h',ing:['200 g de arroz bomba o redondo','250 g de costilla de cerdo troceada','1 morcilla de cebolla','150 g de garbanzos cocidos','1 patata','1 tomate','1 cabeza de ajos entera','500 ml de caldo de pollo o de cocido caliente','1 cucharadita de pimentón dulce y unas hebras de azafrán','Aceite de oliva y sal','Una cazuela de barro o una fuente honda apta para horno'],pasos:['Precalentad el horno a 220 °C.','En una sartén con aceite, dorad la costilla salpimentada, la patata en rodajas, el tomate en rodajas, la morcilla en trozos y la cabeza de ajos. Reservad cada cosa.','En el mismo aceite, sofreíd el arroz un minuto y añadid el pimentón, sin que se queme.','Pasad el arroz a la cazuela, repartid los garbanzos y verted el caldo hirviendo con el azafrán. Probad de sal.','Colocad encima la costilla, la patata, el tomate y la morcilla, con la cabeza de ajos en el centro.','Hornead unos 20 minutos, hasta que el arroz esté hecho y sin caldo.','Reposad 5 minutos fuera del horno y a la mesa en la misma cazuela.']}),
+R('pizza','Pizza a medias','Una masa, dos mitades: cada uno diseña la suya en secreto y luego os puntuáis.','coc',1,'noc',{min:'1 h 30 min (con reposo)',ing:['250 g de harina de fuerza','150 ml de agua tibia','5 g de levadura seca de panadería','1 cucharada de aceite de oliva','5 g de sal','Tomate triturado, mozzarella y los ingredientes que queráis'],pasos:['Mezclad la harina y la sal. Disolved la levadura en el agua tibia y añadidla con el aceite.','Amasad 8-10 minutos hasta que la masa esté lisa y elástica.','Dejadla reposar tapada en un bol aceitado 1 hora, hasta que doble su tamaño.','Precalentad el horno al máximo (250 °C) con la bandeja dentro.','Estirad la masa fina, untad el tomate y que cada uno decore su mitad sin que el otro mire.','Hornead 8-12 minutos, hasta que el borde esté dorado.','Probad las dos mitades y puntuad del 1 al 10. El que pierda friega.']}),
+R('gyozas','Gyozas caseras','Un plan lento y divertido: rellenar y cerrar empanadillas japonesas mientras charláis.','coc',1,'noc',{min:'1 h',ing:['200 g de carne picada de cerdo','2 hojas de col picadas muy finas','1 cebolleta picada','1 diente de ajo y un trocito de jengibre rallados','2 cucharadas de salsa de soja','1 cucharadita de aceite de sésamo','20 obleas para gyozas (en tiendas asiáticas o congelados)','Para mojar: soja, un chorrito de vinagre de arroz y unas gotas de picante'],pasos:['Mezclad la carne con la col, la cebolleta, el ajo, el jengibre, la soja y el aceite de sésamo.','Poned una cucharadita de relleno en el centro de cada oblea, mojad el borde con agua y cerrad haciendo pliegues.','Calentad un poco de aceite en una sartén con tapa y dorad las gyozas por la base 2 minutos.','Echad 60 ml de agua, tapad enseguida y dejad 6 minutos a fuego medio.','Destapad, dejad que se evapore el agua y que la base vuelva a quedar crujiente.','Servid con la salsa. Concurso: ¿quién ha cerrado las más bonitas?']}),
+R('fondue','Fondue de chocolate','El postre más fácil y más romántico: chocolate caliente y fruta para mojar.','coc',1,'noc',{min:'20 min',ing:['150 g de chocolate negro para postres','100 ml de nata para cocinar','Una pizca de sal','Fresas, plátano, piña, mandarina','Nubes, galletas o bizcocho en dados'],pasos:['Cortad la fruta en trozos de un bocado y pinchadla en palillos o brochetas.','Calentad la nata sin que llegue a hervir.','Fuera del fuego, añadid el chocolate troceado y la sal y removed hasta que quede liso.','Pasadlo a un cuenco caliente y a mojar.','Regla de la casa: al que se le caiga un trozo, le toca dar un beso.']}),
+R('risotto','Risotto de setas','Hay que remover sin parar unos 18 minutos: perfecto para cocinar con una copa de vino al lado.','coc',2,'noc',{min:'40 min',ing:['160 g de arroz arborio o carnaroli','250 g de setas o champiñones','1 chalota o media cebolla','60 ml de vino blanco','750 ml de caldo de pollo o de verduras caliente','30 g de mantequilla','40 g de parmesano rallado','Aceite de oliva, sal y pimienta'],pasos:['Saltead las setas con aceite y sal hasta que se doren. Reservad.','En una cazuela, pochad la chalota picada con un poco de aceite.','Añadid el arroz y removed 1 minuto. Echad el vino y dejad que se evapore.','Id añadiendo el caldo caliente, un cucharón cada vez, removiendo; cuando se absorba, otro.','A los 15 minutos, incorporad las setas.','Hacia el minuto 18, con el arroz al dente, apagad el fuego y añadid la mantequilla y el parmesano. Removed con energía.','Reposad 2 minutos tapado y servid enseguida.']}),
+R('tacos','Noche de tacos','Cada uno se monta los suyos. Uno cocina el pollo y el otro hace el guacamole.','coc',1,'noc',{min:'40 min',ing:['2 pechugas de pollo en tiras','1 cucharadita de comino, 1 de pimentón y media de ajo en polvo','Orégano, sal y el zumo de media lima','8 tortillas de maíz o de trigo','Para el guacamole: 2 aguacates maduros, 1 tomate, ¼ de cebolla, cilantro, lima y sal','Queso rallado, salsa picante y cebolla morada'],pasos:['Marinad el pollo con las especias, la lima, sal y un chorrito de aceite 15 minutos.','Mientras, chafad los aguacates con un tenedor y añadid el tomate y la cebolla picados, cilantro, lima y sal.','Haced el pollo en una sartén muy caliente 6-8 minutos, hasta que se dore.','Calentad las tortillas un momento en la sartén seca.','Poned todo en la mesa y que cada uno monte los suyos.']}),
+R('sushi','Makis caseros','Enrollar sushi juntos: el primero sale feo, el tercero ya parece de restaurante.','coc',2,'noc',{min:'1 h',ing:['200 g de arroz para sushi','2 cucharadas de vinagre de arroz, 1 de azúcar y media cucharadita de sal','3 hojas de alga nori','150 g de salmón apto para comer crudo (congelado previamente)','1 aguacate y medio pepino en tiras','Salsa de soja, wasabi y jengibre encurtido','Una esterilla de bambú (o un paño envuelto en film)'],pasos:['Lavad el arroz hasta que el agua salga casi clara y cocedlo según el paquete.','Mezclad el vinagre, el azúcar y la sal, y añadidlo al arroz aún caliente. Dejad que se temple.','Poned media hoja de nori sobre la esterilla, con la cara brillante hacia abajo.','Extended una capa fina de arroz con las manos mojadas, dejando 1 cm libre arriba.','Colocad una tira de salmón, aguacate y pepino, y enrollad apretando con la esterilla.','Cortad cada rollo en 6-8 piezas con un cuchillo mojado.']}),
+R('tortilla','Duelo de tortillas','Cada uno hace la suya: con cebolla o sin cebolla. Cata a ciegas y veredicto.','coc',1,'noc',{min:'45 min',ing:['Por tortilla: 3 huevos','2 patatas medianas','¼ de cebolla (o ninguna, según el bando)','Aceite de oliva abundante y sal'],pasos:['Pelad las patatas y cortadlas en láminas finas. Picad la cebolla si va.','Confitad la patata (y la cebolla) en abundante aceite a fuego medio unos 20 minutos, hasta que esté tierna.','Escurrid bien el aceite y mezclad con los huevos batidos y sal. Dejad reposar 5 minutos.','En una sartén pequeña con una cucharada de aceite, cuajad a fuego medio 2-3 minutos.','Dadle la vuelta con un plato y cuajad 1-2 minutos más. Jugosa por dentro.','Cata a ciegas: el otro se tapa los ojos y vota.']}),
+R('crepes','Domingo de crepes','Unas dulces y otras saladas. Mejor en pijama.','coc',1,'man',{min:'40 min',ing:['125 g de harina','2 huevos','250 ml de leche','20 g de mantequilla derretida','Una pizca de sal','Rellenos: chocolate, plátano, fresas, nata… o jamón y queso'],pasos:['Batid los huevos con la leche, añadid la harina y la sal y batid hasta que no haya grumos.','Añadid la mantequilla derretida y dejad reposar la masa 30 minutos.','Calentad una sartén antiadherente con una gota de mantequilla.','Echad un cucharón de masa y moved la sartén para cubrir el fondo.','Cuando los bordes se despeguen (1 minuto), dadle la vuelta y 30 segundos más.','Rellenad cada una a vuestro gusto.']}),
+R('turron-casa','Turrón de chocolate crujiente','Vuestro propio turrón para estas fiestas, en honor a Xixona.','coc',1,'tar',{s:[11,12,1],min:'20 min y 2 h de nevera',ing:['200 g de chocolate con leche','100 g de chocolate negro','50 g de arroz inflado','Un molde rectangular pequeño forrado con papel de horno'],pasos:['Trocead los dos chocolates y fundidlos al baño maría o en el microondas a golpes de 30 segundos, removiendo.','Añadid el arroz inflado y mezclad bien.','Pasadlo al molde, aplanad y golpead un poco para que no queden huecos.','Nevera 2 horas como mínimo.','Desmoldad y cortad en barritas. Duran poco.']}),
+R('pasta','Pasta fresca a mano','Harina, huevos y paciencia: hacer tallarines juntos sin máquina.','coc',1,'noc',{min:'1 h 15 min',ing:['200 g de harina (mejor tipo 00 o de trigo duro)','2 huevos','Para la salsa: 50 g de mantequilla, unas hojas de salvia y parmesano','Sal'],pasos:['Haced un volcán con la harina, cascad los huevos en el centro y batid con un tenedor recogiendo harina poco a poco.','Amasad 10 minutos hasta que la masa esté lisa. Envolvedla en film y reposad 30 minutos.','Estirad con el rodillo lo más fina posible, espolvoreando harina.','Enrollad la lámina sobre sí misma y cortad tiras de 1 cm. Desenrolladlas.','Coced en agua con sal 2-3 minutos.','Mientras, fundid la mantequilla con la salvia. Mezclad con la pasta y un poco de su agua, y parmesano por encima.']}),
+R('tarta-queso','Tarta de queso al horno','Cremosa por dentro y tostada por fuera. Se prepara en 10 minutos y el horno hace el resto.','coc',1,'tar',{min:'1 h y enfriar',ing:['500 g de queso crema','3 huevos','200 ml de nata para montar','150 g de azúcar','1 cucharada de harina','Un molde de unos 20 cm forrado con papel de horno arrugado'],pasos:['Precalentad el horno a 200 °C.','Batid el queso con el azúcar hasta que quede cremoso.','Añadid los huevos uno a uno, luego la nata y por último la harina tamizada.','Verted en el molde y hornead 40-45 minutos, hasta que esté muy dorada por arriba y el centro aún tiemble.','Dejadla enfriar a temperatura ambiente y luego unas horas en la nevera.']}),
+R('cocteles','Noche de cócteles','Uno hace de barman y el otro de cliente exigente. Luego cambiáis.','coc',1,'noc',{min:'20 min',ing:['Mojito (por vaso): ½ lima, 8-10 hojas de hierbabuena, 2 cucharaditas de azúcar, 50 ml de ron blanco, hielo picado y soda','Sin alcohol: cambiad el ron por más soda o ginger ale','Algo de picar: patatas, aceitunas, frutos secos'],pasos:['Cortad la lima en trozos y machacadla en el vaso con el azúcar.','Añadid la hierbabuena y presionad suave, sin romperla del todo.','Llenad de hielo picado, echad el ron y completad con soda.','Removed de abajo arriba y decorad con una ramita de hierbabuena.','Inventad entre los dos un cóctel nuevo y ponedle vuestro nombre.']}),
+
+R('peli-romcom','Maratón de comedias románticas','Clásicos del género para una noche de mantita.','peli',0,'noc',{lista:['Cuando Harry encontró a Sally (1989)','Notting Hill (1999)','Desayuno con diamantes (1961)','Crazy, Stupid, Love (2011)','Una cuestión de tiempo (2013)'],snack:'Palomitas con chocolate fundido por encima'}),
+R('peli-es','Noche de cine español','Para reír, llorar o las dos cosas.','peli',0,'noc',{lista:['Campeones (2018)','Ocho apellidos vascos (2014)','Volver (2006)','Mar adentro (2004)','El laberinto del fauno (2006)'],snack:'Pan con tomate, jamón y una tortilla'}),
+R('peli-ghibli','Noche Ghibli','Animación japonesa preciosa, de las que dejan buen cuerpo.','peli',0,'noc',{lista:['Mi vecino Totoro (1988)','El viaje de Chihiro (2001)','Nicky, la aprendiz de bruja (1989)','El castillo ambulante (2004)','Ponyo en el acantilado (2008)'],snack:'Ramen con huevo, como en las pelis'}),
+R('peli-navidad','Peli de Navidad','Luces apagadas, solo las del árbol.','peli',0,'noc',{s:[12,1],lista:['Love Actually (2003)','Klaus (2019)','Elf (2003)','Solo en casa (1990)','El Grinch (2000)'],snack:'Chocolate caliente y turrón'}),
+R('peli-antes','La trilogía de Jesse y Céline','Tres películas de la misma pareja, rodadas con nueve años de diferencia. Hablad un rato después de cada una.','peli',0,'noc',{lista:['Antes del amanecer (1995)','Antes del atardecer (2004)','Antes del anochecer (2013)'],snack:'Vino y una tabla de quesos'}),
+R('peli-cena','Peli con cena a juego','Elegid la peli y cocinad lo que se come en ella.','peli',1,'noc',{lista:['Ratatouille (2007) con pisto','Chef (2014) con sándwich cubano','Mamma Mia! (2008) con ensalada griega y tzatziki','Coco (2017) con tacos','Come, reza, ama (2010) con pasta'],snack:'La cena de la peli'}),
+R('peli-miedo','Noche de miedo','Para pasar miedo abrazados.','peli',0,'noc',{lista:['Los otros (2001)','El orfanato (2007)','[REC] (2007)','Expediente Warren (2013)','Un lugar tranquilo (2018)'],snack:'Mantita grande y luces apagadas'}),
+R('peli-saga','Maratón de saga','Una saga entera, repartida en las noches que haga falta.','peli',0,'noc',{lista:['Regreso al futuro (trilogía)','El Señor de los Anillos (versión extendida, para valientes)','Harry Potter (ocho películas)','Indiana Jones','Toy Story'],snack:'Un snack distinto para cada película'}),
+
+R('fuerte','Acampada en el salón','Un fuerte de mantas, linternas y cena en el suelo, como cuando erais pequeños.','cas',0,'noc',{pasos:['Montad el fuerte con sillas, sábanas y todos los cojines de la casa.','Poned luces de guirnalda o linternas dentro.','Cenad picoteo en el suelo, dentro del fuerte.','Apagad todo y contad una historia de miedo o vuestros recuerdos favoritos.']}),
+R('preguntas','Las 36 preguntas','Las preguntas del psicólogo Arthur Aron para conocerse más a fondo. Aunque llevéis cinco años, sorprenden.','cas',0,'noc',{pasos:['Buscad la lista de “las 36 preguntas de Arthur Aron”.','Sentaos frente a frente, sin móviles y con algo de beber.','Por turnos, cada uno lee una pregunta y los dos responden.','Al terminar, el estudio original propone mirarse a los ojos cuatro minutos sin hablar.']}),
+R('capsula','Cápsula del tiempo','Una caja para abrir en vuestro décimo aniversario.','cas',0,'tar',{pasos:['Buscad una caja bonita o una lata.','Cada uno escribe una carta para el otro dentro de cinco años, sin enseñarla.','Añadid fotos, entradas y algún objeto de este año.','Escribid predicciones: dónde viviréis, qué habréis hecho.','Cerradla y apuntad en el calendario la fecha para abrirla.']}),
+R('cata','Cata a ciegas','Chocolates, quesos o vinos con los ojos vendados.','cas',1,'noc',{pasos:['El que organiza compra 4 o 5 variedades de lo mismo, de precios distintos.','Las sirve sin etiquetas, numeradas.','El otro las prueba con los ojos vendados y las puntúa.','Intentad adivinar cuál es la más cara. Spoiler: casi nunca se acierta.']}),
+R('karaoke','Karaoke en el salón','Cada uno elige tres canciones que el otro tiene que cantar.','cas',0,'noc',{pasos:['Buscad las versiones karaoke en YouTube y conectadlo a la tele.','Cada uno elige tres canciones para el otro, en secreto.','Un cepillo hace de micrófono.','Bonus: un dueto final con vuestra canción.']}),
+R('puzzle','Puzzle y vino','Un puzzle grande, buena música y una copa. No hace falta acabarlo en una noche.','cas',1,'tar',{pasos:['Elegid un puzzle de 500 o 1.000 piezas.','Empezad por los bordes: uno busca y el otro coloca.','Poned una lista de música para toda la tarde.','Si lo acabáis, enmarcadlo.']}),
+R('retratos','Retratos cruzados','Cada uno dibuja al otro. Cuanto peor, mejor.','cas',0,'tar',{pasos:['Sentaos frente a frente con papel y rotuladores.','Primera ronda: 2 minutos dibujando sin mirar el papel.','Segunda ronda: 10 minutos, ahora sí mirando.','Firmadlos, ponedles fecha y guardadlos en el álbum.']}),
+R('desayuno','Desayuno en la cama','El que organiza se levanta antes y prepara una bandeja sorpresa.','cas',1,'man',{pasos:['La noche antes, comprad en secreto lo que le guste al otro.','Levantaos sin hacer ruido.','Café o zumo, tostadas, fruta y algo dulce.','Una nota en la bandeja.']}),
+R('viaje','Planear el próximo viaje','Un mapa, un cuaderno y muchas ideas.','cas',0,'noc',{pasos:['Cada uno apunta tres destinos de sueño en papelitos.','Sacad uno al azar o votad.','Mirad fechas, presupuesto y qué haríais cada día.','Poned una fecha límite para reservar.']}),
+R('baile','Clase de baile en casa','Salsa, bachata o un vals: un vídeo, el sofá apartado y a practicar.','cas',0,'noc',{pasos:['Elegid un estilo y buscad una clase para principiantes en YouTube.','Apartad la mesa y el sofá.','Practicad los pasos básicos 20 minutos.','Terminad con una canción lenta.']}),
+R('velas','Cena con velas en casa','Mantel bonito, velas y vuestra música. Cada uno prepara un plato.','cas',1,'noc',{pasos:['Repartíos los platos: uno el principal y el otro el postre.','Poned la mesa como si fuera un restaurante.','Velas, música suave y nada de tele.','Arreglaos como si salierais.']}),
+R('juegos','Torneo de juegos de mesa','Tres juegos, un marcador y un premio para el ganador.','cas',0,'noc',{pasos:['Elegid tres juegos: uno de cartas, uno de tablero y uno rápido.','Apuntad las victorias en una hoja.','El ganador elige el próximo plan.','El que pierda friega los platos.']}),
+R('fotos','Sesión de fotos en casa','Temporizador del móvil y a recrear vuestras fotos antiguas.','cas',0,'tar',{pasos:['Buscad tres fotos vuestras de hace años.','Recread cada una con la misma pose, ropa parecida y el mismo encuadre.','Haced también alguna foto nueva bonita con buena luz.','Imprimid la mejor comparación.']})
+];
+const TIPOS={mar:'Mar',nat:'Naturaleza',cul:'Cultura',gas:'Gastro',esc:'Escapada',casa:'En casa'};
+const MOM={man:'Mañana',tar:'Tarde',noc:'Noche',dia:'Día entero'};
+const PRE=['Gratis','€','€€','€€€'];
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const CHISPAS=['Vestíos como en vuestra primera cita.','Cada uno trae una pregunta que nunca le ha hecho al otro.','Nada de móviles hasta el postre.','Solo podéis hacer 5 fotos en todo el plan.','El que pierda a piedra, papel o tijera invita.','Cada uno lleva un pequeño regalo sorpresa de menos de 5 €.','Contad vuestro recuerdo favorito de este año.','Uno elige dónde comer sin decírselo al otro.','Haced una foto en el mismo sitio y la misma pose que la primera que os hicisteis.','Escribid en una servilleta tres cosas que os gustan del otro.','Durante el plan, hablad de un viaje que queréis hacer juntos.','Cada uno elige la canción del trayecto.'];
+
+// Textos personales: edítalos a tu gusto. Cada párrafo es un elemento de la lista.
+const YO='Álvaro',ELLA='Laura';
+const DEDICATORIA=['Laura:','Cinco años. No quería regalarte una cosa más para una estantería, sino algo que nos obligue a seguir haciendo lo que mejor se nos da: pasarlo bien juntos.','Aquí dentro hay más de cincuenta planes por nuestra tierra. Cada cierto tiempo sacamos uno, lo hacemos y lo guardamos. Y si vamos cumpliendo, de vez en cuando se abrirá una carta que te he dejado escrita.','Feliz Navidad. Te quiero.'];
+const CARTAS=[
+ [1,'El primero',['Ya está, el primero.','Lo que más me gusta de esto no es el sitio, es que lo hemos hecho porque nos apetecía y no porque tocara. Que vengan muchos así.']],
+ [5,'Cinco planes, cinco años',['Cinco planes, como los años que llevamos.','Me he dado cuenta de que, después de tanto tiempo, todavía me sigues sorprendiendo. Gracias por apuntarte siempre a todo conmigo.']],
+ [10,'Diez',['Diez planes. Son diez días que no se van a mezclar con los demás, de esos que dentro de mucho tiempo todavía recordaremos.','Para celebrarlo, el siguiente lo eliges tú a dedo, sin sorteo.']],
+ [20,'Veinte',['Veinte. A estas alturas conocemos la provincia mejor que mucha gente que ha nacido aquí.','Y yo te conozco un poco más a ti en cada uno. Esta semana invito yo a cenar, sin plan ni sorteo: solo nosotros.']],
+ [35,'Más de la mitad',['Ya hemos hecho más planes de los que quedan.','Quiero que sepas que el mejor de todos no está en esta lista: es cualquier rato contigo, aunque sea un martes en el sofá.']],
+ [55,'Todos',['Los hemos hecho todos.','Ahora toca lo más bonito: escribir nuestra propia lista. Lo que venga a partir de aquí lo inventamos juntos.','Gracias por estos años. Por todos los que vienen.']]
+];
+// Planes que se pueden hacer bajo techo si llueve
+const LLUVIA=new Set(['marq','maca','mercado','xixona','canelobre','teatro','adda','escape','fondillon','novelda','clase','pais','album','pelis','nomovil','spa','primera','tapas','vila','navidad']);
+const AVISOS={ifach:'Mirad si hace falta reservar el acceso a la cima.',tabarca:'En invierno hay menos barcos: comprobad los horarios. Al comer, avisad de la alergia al marisco.',arroz:'Avisad de la alergia al marisco: muchos arroces llevan caldo de marisco aunque no se vea.',denia:'Avisad de la alergia al marisco: aquí la gamba roja está en todas partes.',tapas:'Avisad de la alergia al marisco en cada bar.',canelobre:'Consultad horarios, cambian según la temporada.',algar:'Tiene entrada y horario de temporada.',teatro:'Comprad las entradas con antelación.',adda:'Comprad las entradas con antelación.',fondillon:'Reservad la visita a la bodega antes.',escape:'Hay que reservar sala.',granadella:'El alquiler de kayaks suele ser de primavera a otoño.',maigmo:'Ruta exigente: salid temprano y con agua.',estrellas:'Mejor una noche sin luna y sin nubes.',postiguet:'El agua estará muy fría: entrad poco a poco.',paddle:'Mejor con el mar en calma y sin viento.',hogueras:'La cremà es la noche del 24 de junio.'};
+const MAPA={castillo:'Castillo de Santa Bárbara, Alicante',tabarca:'Puerto de Alicante, embarque Tabarca',santacruz:'Barrio de Santa Cruz, Alicante',marq:'MARQ Museo Arqueológico de Alicante',maca:'MACA Museo de Arte Contemporáneo de Alicante',mercado:'Mercado Central de Alicante',cabo:'Cabo de las Huertas, Alicante',albir:'Faro de l\'Albir',guadalest:'Guadalest',algar:'Fuentes del Algar',altea:'Casco antiguo de Altea',vila:'Museo del Chocolate Valor, Villajoyosa',xixona:'Museo del Turrón, Xixona',palmeral:'Huerto del Cura, Elche',flamencos:'Salinas de Santa Pola',rosa:'Laguna rosa de Torrevieja',ifach:'Peñón de Ifach, Calp',granadella:'Cala de la Granadella, Xàbia',moraig:'Cala del Moraig, Benitatxell',canelobre:'Cuevas del Canelobre, Busot',fontroja:'Parque Natural de la Font Roja, Alcoi',alcoi:'Alcoi',bocairent:'Covetes dels Moros, Bocairent',villena:'Castillo de la Atalaya, Villena',explanada:'Explanada de España, Alicante',picnic:'Playa de San Juan, Alicante',bici:'Playa de San Juan, Alicante',arroz:'Paseo marítimo de El Campello',tapas:'Casco antiguo de Alicante',hogueras:'Plaza del Ayuntamiento, Alicante',moros:'Alcoi',teatro:'Teatro Principal de Alicante',adda:'ADDA Auditorio de la Diputación de Alicante',aitana:'Sierra de Aitana',maigmo:'Maigmó',tram:'Estación de Luceros, Alicante',denia:'Castillo de Dénia',benidorm:'Mirador del Castillo, Benidorm',paddle:'Playa de San Juan, Alicante',orihuela:'Casa Museo Miguel Hernández, Orihuela',novelda:'Casa Museo Modernista, Novelda',navidad:'Rambla de Méndez Núñez, Alicante',estrellas:'Sierra de Mariola',postiguet:'Playa del Postiguet, Alicante'};
+const TOTAL=P.length+CASA.length;CARTAS[4][0]=Math.ceil(TOTAL/2);CARTAS[5][0]=TOTAL;
+const mapa=x=>x.k==='casa'?'':MAPA[x.id]||(x.own&&x.z?x.z+', Alicante':'');
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fFecha=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return y?d+' '+MESES[m-1]+' '+y:''};
+const dias=s=>{const [y,m,d]=String(s).split('-').map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
+const mesAct=new Date().getMonth()+1;
+
+let S={hechos:{},actual:null,propios:{},vistas:{}};
+const LK='planes-alicante-v1';
+try{const x=JSON.parse(localStorage.getItem(LK)||'null');if(x)S={hechos:x.hechos||{},actual:x.actual||null,propios:x.propios||{},vistas:x.vistas||{}}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+let db=null,f={k:'',p:3,m:'',r:''},sacado=null,marcando=false;
+
+const all=()=>P.map(([id,t,d,z,k,p,m,s])=>({id,t,d,z,k,p,m,s})).concat(CASA,Object.entries(S.propios).map(([id,x])=>({id,t:x.t,d:x.d||'',z:x.z||'',k:TIPOS[x.k]?x.k:'casa',p:+x.p||0,m:MOM[x.m]?x.m:'tar',own:1})));
+const byId=id=>all().find(x=>x.id===id);
+const enTemp=x=>!x.s||x.s.includes(mesAct);
+
+function aviso(t){const a=$('aviso');a.textContent=t;a.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.style.display='none',3500)}
+
+function applyLocal(col,id,data){
+ if(col==='hechos'){if(data)S.hechos[id]=data;else delete S.hechos[id]}
+ else if(col==='estado'){S.actual=data||null}
+ else if(col==='propios'){if(data)S.propios[id]=data;else delete S.propios[id]}
+ else if(col==='vistas'){if(data)S.vistas[id]=data;else delete S.vistas[id]}
+}
+async function put(col,id,data){
+ applyLocal(col,id,data);render();
+ if(db){try{const r=db.doc(col+'/'+id);if(data)await r.set(data);else await r.delete()}catch(e){aviso('No se ha podido guardar. ¿Tienes permiso para editar esta página?')}}
+ else saveLocal();
+}
+
+// filtros
+const chips=(el,opts,key,o=f)=>{
+ $(el).innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(o[key])===String(v)}">${l}</button>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;o[key]=key==='p'?+b.dataset.v:b.dataset.v;chips(el,opts,key,o)};
+};
+chips('fk',[['','Todos'],...Object.entries(TIPOS)],'k');
+chips('fp',[[3,'Cualquiera'],[0,'Gratis'],[1,'€'],[2,'€€']],'p');
+chips('fm',[['','Cuando sea'],...Object.entries(MOM)],'m');
+chips('fr',[['','Hace bueno'],['1','Llueve: a cubierto']],'r');
+$('a-k').innerHTML=Object.entries(TIPOS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+$('a-m').innerHTML=Object.entries(MOM).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+
+function ticket(x,chispa,num,extra){
+ const tm=x.s?`<span>Temporada: ${x.s.map(m=>MESES[m-1]).join(', ')}</span>`:'';
+ return `<article class="ticket pop"><div class="stub"><small>Plan</small><span class="n">${num}</span><small>${esc(TIPOS[x.k])}</small></div>
+ <div class="tb"><h3>${esc(x.t)}</h3><p class="d">${esc(x.d)}</p>
+ <div class="meta"><span>${esc(x.z)}</span><span>${PRE[x.p]}</span><span>${MOM[x.m]}</span>${tm}</div>
+ ${AVISOS[x.id]?`<p class="warn"><b>Antes de ir:</b> ${esc(AVISOS[x.id])}</p>`:''}
+ ${mapa(x)?`<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(mapa(x))}" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>`:''}
+ ${x.ing||x.lista||x.pasos?`<button class="lnk" data-ver="${esc(x.id)}">${x.ing?'Ver la receta':x.lista?'Ver las pelis':'Cómo hacerlo'}</button>`:''}
+ ${chispa?`<p class="spark"><b>Chispa extra:</b> ${esc(chispa)}</p>`:''}${extra||''}</div></article>`;
+}
+const numDe=x=>{const i=all().findIndex(y=>y.id===x.id);return String(i+1).padStart(2,'0')};
+
+function pool(){return all().filter(x=>!S.hechos[x.id]&&enTemp(x)&&(!f.k||x.k===f.k)&&x.p<=f.p&&(!f.m||x.m===f.m)&&(!f.r||LLUVIA.has(x.id)||x.k==='casa')&&(!S.actual||S.actual.id!==x.id))}
+
+function renderRes(){
+ const r=$('res');
+ if(!sacado){r.innerHTML=`<div class="ticket"><div class="stub"><small>Plan</small><span class="n">?</span><small>Sorpresa</small></div><div class="tb empty"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="8" y="20" width="104" height="62" rx="8" fill="#ffe1a6"/><path d="M8 28 L60 58 L112 28" fill="none" stroke="#ff6f52" stroke-width="5"/><circle cx="60" cy="18" r="12" fill="#ff6f52"/><path d="M60 6 l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#ffc94a"/></svg><p>Pulsad el botón y saldrá vuestro próximo plan.</p></div></div>`;return}
+ const x=byId(sacado.id);if(!x){sacado=null;return renderRes()}
+ r.innerHTML=ticket(x,sacado.chispa,numDe(x),`<div class="acts"><button class="btn" id="elegir">¡Este es el nuestro!</button><button class="btn alt" id="otro">Otro</button></div>`);
+ $('elegir').onclick=()=>{put('estado','actual',{id:x.id,chispa:sacado.chispa,fecha:hoy()});sacado=null;renderRes();aviso('¡Plan elegido!');$('proximo').scrollIntoView({behavior:'smooth'})};
+ $('otro').onclick=sacar;
+}
+
+function sacar(){
+ const p=pool().filter(x=>!sacado||x.id!==sacado.id);
+ if(!p.length){
+  const quedan=all().filter(x=>!S.hechos[x.id]).length;
+  sacado=null;
+  $('res').innerHTML=`<div class="ticket"><div class="stub"><small>Plan</small><span class="n">—</span><small></small></div><div class="tb empty"><p>${quedan?'No queda ningún plan con estos filtros. Probad a abrirlos un poco.':'¡Habéis hecho todos los planes! Toca añadir ideas nuevas.'}</p></div></div>`;
+  return;
+ }
+ const x=p[Math.floor(Math.random()*p.length)];
+ const ch=CHISPAS[Math.floor(Math.random()*CHISPAS.length)];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){sacado={id:x.id,chispa:ch};return renderRes()}
+ let n=0;const r=$('res');$('go').disabled=true;
+ const iv=setInterval(()=>{
+  const y=p[Math.floor(Math.random()*p.length)];
+  r.innerHTML=`<div class="ticket rolling"><div class="stub"><small>Plan</small><span class="n">${numDe(y)}</span><small>${esc(TIPOS[y.k])}</small></div><div class="tb"><h3>${esc(y.t)}</h3></div></div>`;
+  if(++n>12){clearInterval(iv);$('go').disabled=false;sacado={id:x.id,chispa:ch};renderRes()}
+ },70);
+}
+$('go').onclick=sacar;
+
+function renderProx(){
+ const sec=$('proximo'),a=S.actual,x=a&&byId(a.id);
+ sec.hidden=!x;if(!x)return;
+ const form=marcando?`<div class="done-f"><label>Fecha<input type="date" id="d-f" value="${hoy()}"></label><label>Una nota para el recuerdo<textarea id="d-n" maxlength="400" placeholder="Lo mejor fue…"></textarea></label></div><div class="acts"><button class="btn" id="d-ok">Guardar recuerdo</button><button class="btn alt" id="d-no">Cancelar</button></div>`
+  :`<div class="acts"><button class="btn" id="hecho">¡Lo hicimos!</button><button class="btn alt" id="cambiar">Descartar</button></div>`;
+ $('prox').innerHTML=ticket(x,a.chispa,numDe(x),`<span class="turno">Organiza: ${esc(toca())}</span><p class="d" style="font-size:14px">Elegido el ${esc(fFecha(a.fecha))}</p>`+form);
+ if(marcando){
+  $('d-ok').onclick=()=>{const fe=$('d-f').value||hoy(),antes=nH();put('hechos',x.id,{fecha:fe,nota:$('d-n').value.trim(),chispa:a.chispa||''});put('estado','actual',null);marcando=false;
+   const c=CARTAS.findIndex(([u])=>antes<u&&nH()>=u);
+   if(c>=0){aviso('¡Se ha abierto una carta nueva!');setTimeout(()=>leer(c),900)}else aviso('Guardado en vuestros recuerdos')};
+  $('d-no').onclick=()=>{marcando=false;renderProx()};
+ }else{
+  $('hecho').onclick=()=>{marcando=true;renderProx();$('d-n').focus()};
+  $('cambiar').onclick=()=>put('estado','actual',null);
+ }
+}
+
+function renderHechos(){
+ const tot=all().length,h=Object.entries(S.hechos).filter(([id])=>byId(id)).sort((a,b)=>String(b[1].fecha).localeCompare(String(a[1].fecha)));
+ const ult=h[0]&&dias(h[0][1].fecha);
+ $('kpis').innerHTML=`<div class="kpi"><strong>${h.length}</strong><span>planes hechos</span></div><div class="kpi"><strong>${tot-h.length}</strong><span>por descubrir</span></div>`+(h.length?`<div class="kpi"><strong>${ult}</strong><span>días desde el último</span></div>`:'');
+ $('barra').style.width=(tot?h.length/tot*100:0)+'%';
+ $('ritmo').textContent=(!h.length?'Aún no habéis hecho ningún plan: el primero os espera.':ult>30?`Hace ${ult} días del último plan. ¡Ya toca!`:(ult===0?'Último plan: hoy.':ult===1?'Último plan: ayer.':`Último plan hace ${ult} días.`))+` Le toca organizar a ${toca()}.`;
+ $('log').innerHTML=h.length?h.map(([id,v])=>{const x=byId(id);return `<li><span class="f">${esc(fFecha(v.fecha))}</span><h4>${esc(x.t)}</h4>${v.nota?`<q>${esc(v.nota)}</q>`:''}<button class="x" data-q="${esc(id)}">Quitar de hechos</button></li>`}).join('')
+  :`<li style="border-left-color:var(--sun)"><h4>Aquí irán vuestros recuerdos</h4><p style="color:var(--soft)">Cada plan que marquéis como hecho aparecerá con su fecha y vuestra nota.</p></li>`;
+}
+$('log').onclick=e=>{const b=e.target.closest('[data-q]');if(b)put('hechos',b.dataset.q,null)};
+
+function renderCat(){
+ const xs=all();
+ $('cat').innerHTML=Object.entries(TIPOS).map(([k,l])=>{const g=xs.filter(x=>x.k===k);if(!g.length)return '';
+  const n=g.filter(x=>S.hechos[x.id]).length;
+  return `<details><summary>${l}<small>${n} de ${g.length} hechos</small></summary><ul class="rows">${g.map(x=>`<li><div class="nm"><b>${esc(x.t)}</b><span>${esc(x.z)} · ${PRE[x.p]} · ${MOM[x.m]}${x.s?' · '+x.s.map(m=>MESES[m-1]).join(', '):''}${x.own?' · idea vuestra':''}</span></div>${S.hechos[x.id]?`<span class="ok">Hecho</span>`:`<button class="btn lite" data-e="${esc(x.id)}">Elegir</button>`}${x.own?`<button class="x" data-del="${esc(x.id)}">Borrar</button>`:''}</li>`).join('')}</ul></details>`}).join('');
+}
+$('cat').onclick=e=>{
+ const b=e.target.closest('[data-e]');
+ if(b){put('estado','actual',{id:b.dataset.e,chispa:CHISPAS[Math.floor(Math.random()*CHISPAS.length)],fecha:hoy()});aviso('¡Plan elegido!');$('proximo').scrollIntoView({behavior:'smooth'});return}
+ const d=e.target.closest('[data-del]');if(d)put('propios',d.dataset.del,null);
+};
+$('addf').onsubmit=e=>{
+ e.preventDefault();const t=$('a-t').value.trim();if(!t)return;
+ const id='p'+Date.now().toString(36);
+ put('propios',id,{t,d:$('a-d').value.trim(),z:$('a-z').value.trim()||'Alicante',k:$('a-k').value,p:+$('a-p').value,m:$('a-m').value});
+ e.target.reset();aviso('Idea añadida a la lista');
+};
+
+const nH=()=>Object.keys(S.hechos).filter(byId).length;
+const toca=()=>nH()%2?YO:ELLA;
+
+// sobre y cartas
+const sob=$('sobre');
+const cerrarSob=()=>{sob.hidden=true;sob.innerHTML=''};
+function verCarta(tit,ps,cierre){
+ sob.innerHTML=`<div class="carta pop" role="dialog" aria-modal="true" aria-labelledby="ct"><h3 id="ct">${esc(tit)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="firma">${esc(YO)}</p><div class="acts"><button class="btn" id="cerrar">${esc(cierre||'Cerrar')}</button></div></div>`;
+ sob.hidden=false;$('cerrar').onclick=cerrarSob;$('cerrar').focus();
+}
+function abrirSobre(){
+ sob.innerHTML=`<div><button class="env pop" id="env" aria-label="Abrir el sobre"><span class="b"></span><span class="fl2"></span><span class="seal">5</span><span class="to">Para ${esc(ELLA)}</span></button><p class="hint">Toca el sobre para abrirlo</p></div>`;
+ sob.hidden=false;$('env').focus();
+ $('env').onclick=()=>{try{localStorage.setItem('planes-sobre','1')}catch(e){}verCarta('Para ti',DEDICATORIA,'Empezar')};
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sob.hidden)cerrarSob()});
+sob.onclick=e=>{if(e.target===sob)cerrarSob()};
+$('releer').onclick=()=>verCarta('Para ti',DEDICATORIA);
+let leidas=[];try{leidas=JSON.parse(localStorage.getItem('planes-leidas')||'[]')}catch(e){}
+const pl=u=>u+(u===1?' plan':' planes');
+function renderCartas(){
+ const n=nH();
+ $('sobres').innerHTML=CARTAS.map(([u,t],i)=>n>=u
+  ?`<button data-c="${i}">${leidas.includes(u)?'':'<span class="nueva">Nueva</span>'}<small>Abierta con ${pl(u)}</small><b>${esc(t)}</b></button>`
+  :`<button disabled><small>Se abre con ${pl(u)}</small><b>Cerrada</b><small>Faltan ${u-n}</small></button>`).join('');
+}
+function leer(i){const [u,t,ps]=CARTAS[i];if(!leidas.includes(u)){leidas.push(u);try{localStorage.setItem('planes-leidas',JSON.stringify(leidas))}catch(e){}}verCarta(t,ps);renderCartas()}
+$('sobres').onclick=e=>{const b=e.target.closest('[data-c]');if(b)leer(+b.dataset.c)};
+let visto=false;try{visto=localStorage.getItem('planes-sobre')==='1'}catch(e){}
+if(!visto)abrirSobre();
+
+// en casa
+const sub=x=>x.sub||({pais:'coc',pelis:'peli'})[x.id]||'cas';
+const SUBS={coc:'Cocinar juntos',peli:'Noche de peli',cas:'Planes caseros'};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let tab='coc';
+// ruleta de pelis: [título, año, dirección, género, en español]
+const PELIS=[["Cuando Harry encontró a Sally", 1989, "Rob Reiner", "rom", 0], ["Notting Hill", 1999, "Roger Michell", "rom", 0], ["Love Actually", 2003, "Richard Curtis", "rom", 0], ["Una cuestión de tiempo", 2013, "Richard Curtis", "rom", 0], ["Crazy, Stupid, Love", 2011, "Glenn Ficarra y John Requa", "rom", 0], ["(500) días juntos", 2009, "Marc Webb", "rom", 0], ["La La Land", 2016, "Damien Chazelle", "rom", 0], ["Orgullo y prejuicio", 2005, "Joe Wright", "rom", 0], ["Desayuno con diamantes", 1961, "Blake Edwards", "rom", 0], ["Vacaciones en Roma", 1953, "William Wyler", "rom", 0], ["Casablanca", 1942, "Michael Curtiz", "rom", 0], ["Olvídate de mí", 2004, "Michel Gondry", "rom", 0], ["Antes del amanecer", 1995, "Richard Linklater", "rom", 0], ["Pretty Woman", 1990, "Garry Marshall", "rom", 0], ["Algo para recordar", 1993, "Nora Ephron", "rom", 0], ["Tienes un e-mail", 1998, "Nora Ephron", "rom", 0], ["El diario de Noa", 2004, "Nick Cassavetes", "rom", 0], ["Her", 2013, "Spike Jonze", "rom", 0], ["Amélie", 2001, "Jean-Pierre Jeunet", "rom", 0], ["Moonrise Kingdom", 2012, "Wes Anderson", "rom", 0], ["Los puentes de Madison", 1995, "Clint Eastwood", "rom", 0], ["Ghost", 1990, "Jerry Zucker", "rom", 0], ["Dirty Dancing", 1987, "Emile Ardolino", "rom", 0], ["Titanic", 1997, "James Cameron", "rom", 0], ["Diez razones para odiarte", 1999, "Gil Junger", "rom", 0], ["La boda de mi mejor amigo", 1997, "P. J. Hogan", "rom", 0], ["Lost in Translation", 2003, "Sofia Coppola", "rom", 0], ["Call Me by Your Name", 2017, "Luca Guadagnino", "rom", 0], ["Begin Again", 2013, "John Carney", "rom", 0], ["Vidas pasadas", 2023, "Celine Song", "rom", 0], ["Belle Époque", 1992, "Fernando Trueba", "rom", 1], ["Los amantes del Círculo Polar", 1998, "Julio Medem", "rom", 1], ["El gran Lebowski", 1998, "Joel y Ethan Coen", "com", 0], ["Atrapado en el tiempo", 1993, "Harold Ramis", "com", 0], ["Con faldas y a lo loco", 1959, "Billy Wilder", "com", 0], ["El apartamento", 1960, "Billy Wilder", "com", 0], ["Little Miss Sunshine", 2006, "Jonathan Dayton y Valerie Faris", "com", 0], ["El Gran Hotel Budapest", 2014, "Wes Anderson", "com", 0], ["Supersalidos", 2007, "Greg Mottola", "com", 0], ["La boda de mi mejor amiga", 2011, "Paul Feig", "com", 0], ["Zoolander", 2001, "Ben Stiller", "com", 0], ["Solo en casa", 1990, "Chris Columbus", "com", 0], ["Los padres de ella", 2000, "Jay Roach", "com", 0], ["Resacón en Las Vegas", 2009, "Todd Phillips", "com", 0], ["Intocable", 2011, "Olivier Nakache y Éric Toledano", "com", 0], ["Juno", 2007, "Jason Reitman", "com", 0], ["Mamma Mia!", 2008, "Phyllida Lloyd", "com", 0], ["Aterriza como puedas", 1980, "Jim Abrahams, David y Jerry Zucker", "com", 0], ["Los cazafantasmas", 1984, "Ivan Reitman", "com", 0], ["Chef", 2014, "Jon Favreau", "com", 0], ["Campeones", 2018, "Javier Fesser", "com", 1], ["Ocho apellidos vascos", 2014, "Emilio Martínez-Lázaro", "com", 1], ["Relatos salvajes", 2014, "Damián Szifron", "com", 1], ["Amanece, que no es poco", 1989, "José Luis Cuerda", "com", 1], ["Mujeres al borde de un ataque de nervios", 1988, "Pedro Almodóvar", "com", 1], ["Toc Toc", 2017, "Vicente Villanueva", "com", 1], ["El buen patrón", 2021, "Fernando León de Aranoa", "com", 1], ["El día de la bestia", 1995, "Álex de la Iglesia", "com", 1], ["Cadena perpetua", 1994, "Frank Darabont", "dra", 0], ["Forrest Gump", 1994, "Robert Zemeckis", "dra", 0], ["El club de los poetas muertos", 1989, "Peter Weir", "dra", 0], ["La vida es bella", 1997, "Roberto Benigni", "dra", 0], ["Cinema Paradiso", 1988, "Giuseppe Tornatore", "dra", 0], ["El indomable Will Hunting", 1997, "Gus Van Sant", "dra", 0], ["Whiplash", 2014, "Damien Chazelle", "dra", 0], ["El show de Truman", 1998, "Peter Weir", "dra", 0], ["Green Book", 2018, "Peter Farrelly", "dra", 0], ["La lista de Schindler", 1993, "Steven Spielberg", "dra", 0], ["El padrino", 1972, "Francis Ford Coppola", "dra", 0], ["Moonlight", 2016, "Barry Jenkins", "dra", 0], ["Historia de un matrimonio", 2019, "Noah Baumbach", "dra", 0], ["Big Fish", 2003, "Tim Burton", "dra", 0], ["En busca de la felicidad", 2006, "Gabriele Muccino", "dra", 0], ["Hacia rutas salvajes", 2007, "Sean Penn", "dra", 0], ["El lobo de Wall Street", 2013, "Martin Scorsese", "dra", 0], ["Aftersun", 2022, "Charlotte Wells", "dra", 0], ["Volver", 2006, "Pedro Almodóvar", "dra", 1], ["Todo sobre mi madre", 1999, "Pedro Almodóvar", "dra", 1], ["Mar adentro", 2004, "Alejandro Amenábar", "dra", 1], ["Lo imposible", 2012, "J. A. Bayona", "dra", 1], ["La sociedad de la nieve", 2023, "J. A. Bayona", "dra", 1], ["El laberinto del fauno", 2006, "Guillermo del Toro", "dra", 1], ["La lengua de las mariposas", 1999, "José Luis Cuerda", "dra", 1], ["Los lunes al sol", 2002, "Fernando León de Aranoa", "dra", 1], ["Handia", 2017, "Aitor Arregi y Jon Garaño", "dra", 1], ["Roma", 2018, "Alfonso Cuarón", "dra", 1], ["Y tu mamá también", 2001, "Alfonso Cuarón", "dra", 1], ["Parásitos", 2019, "Bong Joon-ho", "thr", 0], ["Pulp Fiction", 1994, "Quentin Tarantino", "thr", 0], ["Seven", 1995, "David Fincher", "thr", 0], ["El silencio de los corderos", 1991, "Jonathan Demme", "thr", 0], ["Perdida", 2014, "David Fincher", "thr", 0], ["Memento", 2000, "Christopher Nolan", "thr", 0], ["El sexto sentido", 1999, "M. Night Shyamalan", "thr", 0], ["Shutter Island", 2010, "Martin Scorsese", "thr", 0], ["Prisioneros", 2013, "Denis Villeneuve", "thr", 0], ["Zodiac", 2007, "David Fincher", "thr", 0], ["Vértigo", 1958, "Alfred Hitchcock", "thr", 0], ["La ventana indiscreta", 1954, "Alfred Hitchcock", "thr", 0], ["Heat", 1995, "Michael Mann", "thr", 0], ["Drive", 2011, "Nicolas Winding Refn", "thr", 0], ["Sicario", 2015, "Denis Villeneuve", "thr", 0], ["El club de la lucha", 1999, "David Fincher", "thr", 0], ["Puñales por la espalda", 2019, "Rian Johnson", "thr", 0], ["Tiburón", 1975, "Steven Spielberg", "thr", 0], ["Abre los ojos", 1997, "Alejandro Amenábar", "thr", 1], ["Tesis", 1996, "Alejandro Amenábar", "thr", 1], ["El secreto de sus ojos", 2009, "Juan José Campanella", "thr", 1], ["Celda 211", 2009, "Daniel Monzón", "thr", 1], ["La isla mínima", 2014, "Alberto Rodríguez", "thr", 1], ["El hoyo", 2019, "Galder Gaztelu-Urrutia", "thr", 1], ["Contratiempo", 2016, "Oriol Paulo", "thr", 1], ["As bestas", 2022, "Rodrigo Sorogoyen", "thr", 1], ["El resplandor", 1980, "Stanley Kubrick", "ter", 0], ["Psicosis", 1960, "Alfred Hitchcock", "ter", 0], ["Déjame salir", 2017, "Jordan Peele", "ter", 0], ["Hereditary", 2018, "Ari Aster", "ter", 0], ["Expediente Warren", 2013, "James Wan", "ter", 0], ["Un lugar tranquilo", 2018, "John Krasinski", "ter", 0], ["It", 2017, "Andy Muschietti", "ter", 0], ["Alien, el octavo pasajero", 1979, "Ridley Scott", "ter", 0], ["La semilla del diablo", 1968, "Roman Polanski", "ter", 0], ["El exorcista", 1973, "William Friedkin", "ter", 0], ["Scream", 1996, "Wes Craven", "ter", 0], ["Babadook", 2014, "Jennifer Kent", "ter", 0], ["Los otros", 2001, "Alejandro Amenábar", "ter", 1], ["El orfanato", 2007, "J. A. Bayona", "ter", 1], ["[REC]", 2007, "Jaume Balagueró y Paco Plaza", "ter", 1], ["Mi vecino Totoro", 1988, "Hayao Miyazaki", "ani", 0], ["El viaje de Chihiro", 2001, "Hayao Miyazaki", "ani", 0], ["El castillo ambulante", 2004, "Hayao Miyazaki", "ani", 0], ["La princesa Mononoke", 1997, "Hayao Miyazaki", "ani", 0], ["Up", 2009, "Pete Docter", "ani", 0], ["WALL·E", 2008, "Andrew Stanton", "ani", 0], ["Del revés", 2015, "Pete Docter", "ani", 0], ["Coco", 2017, "Lee Unkrich", "ani", 0], ["Ratatouille", 2007, "Brad Bird", "ani", 0], ["Toy Story", 1995, "John Lasseter", "ani", 0], ["Buscando a Nemo", 2003, "Andrew Stanton", "ani", 0], ["Shrek", 2001, "Andrew Adamson y Vicky Jenson", "ani", 0], ["Spider-Man: Un nuevo universo", 2018, "Bob Persichetti, Peter Ramsey y Rodney Rothman", "ani", 0], ["Your Name", 2016, "Makoto Shinkai", "ani", 0], ["El rey león", 1994, "Roger Allers y Rob Minkoff", "ani", 0], ["Los Increíbles", 2004, "Brad Bird", "ani", 0], ["Soul", 2020, "Pete Docter", "ani", 0], ["Klaus", 2019, "Sergio Pablos", "ani", 1], ["Robot Dreams", 2023, "Pablo Berger", "ani", 1], ["En busca del arca perdida", 1981, "Steven Spielberg", "ave", 0], ["Jurassic Park", 1993, "Steven Spielberg", "ave", 0], ["Piratas del Caribe: La maldición de la Perla Negra", 2003, "Gore Verbinski", "ave", 0], ["El Señor de los Anillos: La Comunidad del Anillo", 2001, "Peter Jackson", "ave", 0], ["Mad Max: Furia en la carretera", 2015, "George Miller", "ave", 0], ["La princesa prometida", 1987, "Rob Reiner", "ave", 0], ["Top Gun: Maverick", 2022, "Joseph Kosinski", "ave", 0], ["Harry Potter y la piedra filosofal", 2001, "Chris Columbus", "ave", 0], ["Los Goonies", 1985, "Richard Donner", "ave", 0], ["Regreso al futuro", 1985, "Robert Zemeckis", "ave", 0], ["Gladiator", 2000, "Ridley Scott", "ave", 0], ["El caballero oscuro", 2008, "Christopher Nolan", "ave", 0], ["La vida secreta de Walter Mitty", 2013, "Ben Stiller", "ave", 0], ["Misión: Imposible - Fallout", 2018, "Christopher McQuarrie", "ave", 0], ["Interstellar", 2014, "Christopher Nolan", "cf", 0], ["Origen", 2010, "Christopher Nolan", "cf", 0], ["Matrix", 1999, "Lana y Lilly Wachowski", "cf", 0], ["Blade Runner", 1982, "Ridley Scott", "cf", 0], ["Blade Runner 2049", 2017, "Denis Villeneuve", "cf", 0], ["La llegada", 2016, "Denis Villeneuve", "cf", 0], ["Dune", 2021, "Denis Villeneuve", "cf", 0], ["E.T., el extraterrestre", 1982, "Steven Spielberg", "cf", 0], ["Gravity", 2013, "Alfonso Cuarón", "cf", 0], ["Marte", 2015, "Ridley Scott", "cf", 0], ["Ex Machina", 2014, "Alex Garland", "cf", 0], ["La guerra de las galaxias", 1977, "George Lucas", "cf", 0], ["2001: Una odisea del espacio", 1968, "Stanley Kubrick", "cf", 0], ["Avatar", 2009, "James Cameron", "cf", 0], ["Todo a la vez en todas partes", 2022, "Daniel Kwan y Daniel Scheinert", "cf", 0]];
+const GEN={rom:'Romántica',com:'Comedia',dra:'Drama',thr:'Suspense',ter:'Terror',ani:'Animación',ave:'Aventura',cf:'Ciencia ficción'};
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const PL=PELIS.map(([t,y,d,g,es])=>({id:slug(t+'-'+y),t,y,d,g,es:!!es}));
+const epoca=y=>y<1990?'cla':y<2010?'med':'rec';
+let pf={g:'',e:''},pAct=null;
+$('pel').innerHTML=`<div><h3>Ruleta de pelis</h3><p class="pl">¿No sabéis qué ver? Elegid un género y una época, y que salga una al azar. Las que marquéis como vistas no vuelven a salir.</p><div class="fl"><b>Género</b><div class="chips" id="pg"></div></div><div class="fl"><b>Época</b><div class="chips" id="pe"></div></div><button class="big" id="pgo">Buscar peli al azar</button></div><div><div class="screen" id="pres" aria-live="polite"><p class="pd">Aquí aparecerá vuestra peli de esta noche.</p></div><p class="pcount" id="pcount"></p><details><summary>Las que ya hemos visto</summary><ul class="rows" id="pvl"></ul></details></div>`;
+chips('pg',[['','Todas'],...Object.entries(GEN),['es','En español']],'g',pf);
+chips('pe',[['','Cualquiera'],['cla','Clásicas, antes de 1990'],['med','De 1990 a 2009'],['rec','Desde 2010']],'e',pf);
+function sacarPeli(){
+ const p=PL.filter(x=>!S.vistas[x.id]&&(!pf.g||(pf.g==='es'?x.es:x.g===pf.g))&&(!pf.e||epoca(x.y)===pf.e)&&(!pAct||x.id!==pAct.id));
+ const r=$('pres');
+ if(!p.length){pAct=null;r.innerHTML='<p class="pd">No quedan pelis con estos filtros. Probad con otros.</p>';return}
+ const x=pAct=rnd(p);
+ r.innerHTML=`<div class="pop"><p class="py">${x.y} · ${esc(GEN[x.g])}${x.es?' · En español':''}</p><h4>${esc(x.t)}</h4><p class="pd">Dirigida por ${esc(x.d)}</p><div class="plinks"><a href="https://www.justwatch.com/es/buscar?q=${encodeURIComponent(x.t)}" target="_blank" rel="noopener">Dónde verla</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+' '+x.y+' tráiler')}" target="_blank" rel="noopener">Ver el tráiler</a></div><div class="acts" style="margin-top:8px"><button class="btn" id="pvista" style="background:var(--coral)">Ya la hemos visto</button><button class="btn lite" id="potra">Otra</button></div></div>`;
+ $('pvista').onclick=()=>{put('vistas',x.id,{fecha:hoy()});aviso('Apuntada como vista');sacarPeli()};
+ $('potra').onclick=sacarPeli;
+}
+$('pgo').onclick=sacarPeli;
+function renderPel(){
+ $('pel').hidden=tab!=='peli';
+ const v=PL.filter(x=>S.vistas[x.id]);
+ $('pcount').textContent=`${PL.length} pelis en la ruleta · ${v.length} ${v.length===1?'ya vista':'ya vistas'}`;
+ $('pvl').innerHTML=v.length?v.map(x=>`<li><div class="nm"><b>${esc(x.t)}</b><span>${x.y}</span></div><button class="x" data-pv="${x.id}">Quitar</button></li>`).join(''):'<li><div class="nm"><span>Todavía ninguna.</span></div></li>';
+}
+$('pvl').onclick=e=>{const b=e.target.closest('[data-pv]');if(b)put('vistas',b.dataset.pv,null)};
+function renderCasa(){
+ $('ctabs').innerHTML=Object.entries(SUBS).map(([v,l])=>`<button type="button" data-t="${v}" aria-pressed="${tab===v}">${l}</button>`).join('');
+ $('cgo').textContent=tab==='coc'?'Sacar receta al azar':tab==='peli'?'Sacar noche de peli':'Sacar plan casero';
+ $('cgrid').innerHTML=all().filter(x=>x.k==='casa'&&sub(x)===tab).map(x=>`<article class="cc"><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p><div class="meta"><span>${esc(x.min||MOM[x.m])}</span><span>${PRE[x.p]}</span>${S.hechos[x.id]?'<span class="okc">Hecho</span>':''}</div><button class="btn lite" data-ver="${esc(x.id)}">${x.ing?'Ver receta':x.lista?'Ver pelis':'Ver plan'}</button></article>`).join('');
+ renderPel();
+}
+$('ctabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;renderCasa()}};
+$('cgo').onclick=()=>{const xs=all().filter(x=>x.k==='casa'&&sub(x)===tab&&!S.hechos[x.id]&&enTemp(x));if(!xs.length)return aviso('¡Ya los habéis hecho todos!');verDetalle(rnd(xs).id)};
+function verDetalle(id){
+ const x=byId(id);if(!x)return;
+ const li=a=>a.map(i=>`<li>${esc(i)}</li>`).join('');
+ const meta=[x.min&&'Para 2 · '+x.min,PRE[x.p],MOM[x.m]].filter(Boolean).join(' · ');
+ let b=`<p>${esc(x.d)}</p><p class="mini">${esc(meta)}</p>`;
+ if(x.ing)b+=`<h4>Ingredientes</h4><ul>${li(x.ing)}</ul>`;
+ if(x.pasos)b+=`<h4>${x.ing?'Paso a paso':'Cómo hacerlo'}</h4><ol>${li(x.pasos)}</ol>`;
+ if(x.lista)b+=`<h4>Para elegir</h4><ul>${li(x.lista)}</ul>${x.snack?`<p style="margin-top:12px"><b>Para picar:</b> ${esc(x.snack)}</p>`:''}<p class="spark" id="psal" hidden></p>`;
+ const act=S.actual&&S.actual.id===x.id;
+ b+=`<div class="acts">${S.hechos[x.id]?'<span class="turno">Ya lo hicisteis</span>':act?'<span class="turno">Es vuestro próximo plan</span>':'<button class="btn" id="v-el">Elegir como próximo plan</button>'}${x.lista?'<button class="btn alt" id="v-az">Que decida la suerte</button>':''}<button class="btn alt" id="cerrar">Cerrar</button></div>`;
+ sob.innerHTML=`<div class="carta pop" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ct"><h3 id="ct">${esc(x.t)}</h3>${b}</div>`;
+ sob.hidden=false;sob.firstChild.focus();
+ $('cerrar').onclick=cerrarSob;
+ if($('v-el'))$('v-el').onclick=()=>{put('estado','actual',{id:x.id,chispa:rnd(CHISPAS),fecha:hoy()});cerrarSob();aviso('¡Plan elegido!');$('proximo').scrollIntoView({behavior:'smooth'})};
+ if($('v-az'))$('v-az').onclick=()=>{const p=$('psal');p.hidden=false;p.textContent='Esta noche toca: '+rnd(x.lista)};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(b)verDetalle(b.dataset.ver)});
+
+function render(){renderProx();renderHechos();renderCat();renderCartas();renderCasa();if(sacado&&!byId(sacado.id))sacado=null}
+render();renderRes();
+
+addEventListener('claude:export',e=>e.detail.setRows('#cat',all().map(x=>({Plan:x.t,'Dónde':x.z,Tipo:TIPOS[x.k],Presupuesto:PRE[x.p],Momento:MOM[x.m],Hecho:S.hechos[x.id]?fFecha(S.hechos[x.id].fecha):'',Nota:S.hechos[x.id]?.nota||''}))));
+
+// guardado compartido
+(async()=>{try{
+ let c=null;
+ if(window.FB_CONFIG&&window.firebase){firebase.initializeApp(window.FB_CONFIG);c=firebase.firestore()}
+ else c=await window.claude?.use?.('db');
+ if(!c)return;db=c;
+ S={hechos:{},actual:null,propios:{},vistas:{}};
+ const fail=()=>aviso('No se han podido cargar los datos compartidos.');
+ db.collection('hechos').onSnapshot(s=>{S.hechos={};s.docs.forEach(d=>S.hechos[d.id]=d.data());render()},fail);
+ db.collection('propios').onSnapshot(s=>{S.propios={};s.docs.forEach(d=>S.propios[d.id]=d.data());render()},fail);
+ db.collection('vistas').onSnapshot(s=>{S.vistas={};s.docs.forEach(d=>S.vistas[d.id]=d.data());render()},fail);
+ db.doc('estado/actual').onSnapshot(s=>{S.actual=s.exists?s.data():null;render()},fail);
+ $('modo').textContent='Guardado para los dos: lo que marquéis se ve desde cualquier móvil.';
+}catch(e){}})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
